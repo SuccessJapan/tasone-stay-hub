@@ -1703,6 +1703,13 @@
 .rn-entry .bg.rn-collage{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#2a2452}
 .rn-entry .bg.rn-collage i{display:block;background-size:cover;background-position:center}
 
+/* D案：下メニューは4つ（ホーム・施設を探す・すべての施設・推し色） */
+.rn-v-d .rn-tabbar{grid-template-columns:repeat(4,1fr) !important;}
+.rn-v-d .rn-find{padding-top:28px;min-height:70vh;}
+.rn-v-d #venue .rn-pagehead,.rn-v-d #category .rn-pagehead{padding:0 0 10px;}
+/* D案：施設ページは予約サイトのボタンを乗り換え案内より上に */
+.rn-v-d .sheet-ota-note{margin:2px 0 8px;font-size:12px;color:var(--ink-soft);}
+
 </style>
 </head>
 <body>
@@ -3240,6 +3247,95 @@ loadData();
     openSheet(idx);
   };
 
+
+  /* 写真付きの入口ボタン（C案のトップ・D案の「施設を探す」） */
+  function buildEntries(E, hrefOf, title, lead){
+    const box = document.createElement("section");
+    box.className = "rn-entries";
+    box.innerHTML = `<h2>${title}</h2><p class="lead">${lead}</p><div class="rn-entry-grid">` +
+      E.map(x => `<a class="rn-entry${x.wide ? " wide" : ""}" href="${hrefOf(x.k)}" data-entry="${x.k}"><span class="bg"></span><span class="shade"></span>
+        <span class="tx"><span class="ic">${ICON[x.k]}</span><b>${x.t}</b><small>${x.s}</small></span><span class="cnt" data-cnt="${x.k}"></span><span class="arr">›</span></a>`).join("") +
+      `</div>`;
+    let done = false;
+    function fill(){
+      if(!allRows.length) return;
+      const cnt = { venue: venueList().length + "会場", all: allRows.length + "件", category: document.querySelectorAll("#categoryShelves .shelf").length + "ジャンル", scene: SCENES.length + "シーン" };
+      box.querySelectorAll("[data-cnt]").forEach(el => el.textContent = cnt[el.dataset.cnt] || "");
+      if(done) return; done = true;
+      // 入口の背景写真：会場＝地図、やりたいこと＝カラオケ（DOS1）、すべて＝施設写真3枚のコラージュ
+      const withImg = allRows.filter(r => r.image);
+      const dos1 = withImg.find(r => String(gaFacilityCode(r.name)).toUpperCase() === "DOS1");
+      const karaoke = dos1 || withImg.find(r => r.conceptTags.some(t => /カラオケ/.test(t)));
+      const catImg = karaoke ? karaoke.image : (withImg[1] || {}).image;
+      const sceneImg = (withImg.find(r => r.image !== catImg) || {}).image;
+      const bg = { venue: ROUTE_MAP_IMAGE, category: catImg, scene: sceneImg };
+      box.querySelectorAll("[data-entry]").forEach(a => {
+        const u = bg[a.dataset.entry];
+        if(u) a.querySelector(".bg").style.backgroundImage = cssUrl(a.dataset.entry === "venue" ? u : imgW(u, 720));
+      });
+      const used = new Set([catImg, sceneImg]);
+      const pics = [...withImg].sort((a, b) => (b.score - a.score) || (a.order - b.order))
+        .map(r => r.image).filter(u => !used.has(u) && (used.add(u), true)).slice(0, 3);
+      const allBg = box.querySelector('[data-entry="all"] .bg');
+      if(allBg && pics.length){
+        allBg.classList.add("rn-collage");
+        allBg.innerHTML = pics.map(u => `<i style="background-image:${cssUrl(imgW(u, 480))}"></i>`).join("");
+      }
+    }
+    document.addEventListener("hub:rendered", fill);
+    setTimeout(fill, 0);
+    return box;
+  }
+
+  /* ---------- D案：A案の速さ＋C案の入口（下メニュー「施設を探す」） ---------- */
+  if(L.variant === "D"){
+    root.classList.add("rn-v-d");
+    nav && nav.classList.add("rn-hidden");
+    ICON.find = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+    LABEL.find = "施設を探す";
+    const VIEWS = { "#find": "find", "#venue": "venue", "#category": "category", "#all": "all" };
+    const viewOf = (h) => VIEWS[h] || "home";
+    const tabOf = (v) => (v === "venue" || v === "category") ? "find" : v;
+    const bar = tabbar(["home", "find", "all"], (k) => k === "home" ? "#top" : "#" + k, tabOf(viewOf(location.hash)));
+    addOshiButton(bar, false);
+    const ED = [
+      { k: "venue", wide: true, t: "ライブ会場の近くで探す", s: "京セラドーム・大阪城ホールなど、行く会場から近い施設" },
+      { k: "category", t: "やりたいことで探す", s: "カラオケ・サウナ・BBQ" },
+      { k: "scene", t: "推し活シーンで探す", s: "前乗り・感想戦・生誕祭" },
+      { k: "all", wide: true, t: "すべての施設を見る", s: "エリア・タイプで絞り込み" }
+    ];
+    const find = buildEntries(ED, (k) => "#" + k, "どこから探す？", "目的に合わせて選んでください");
+    find.id = "find"; find.classList.add("rn-find");
+    const pickD = buildPick(hero);
+    pickD.after(find);
+    // 会場・やりたいことの画面には「探し方を選ぶ」に戻るボタン
+    ["venue", "category"].forEach(id => {
+      const sec = document.getElementById(id); if(!sec) return;
+      const h = document.createElement("div"); h.className = "rn-pagehead";
+      h.innerHTML = '<a class="crumb" href="#find">‹ 探し方を選ぶ</a>';
+      sec.insertBefore(h, sec.firstChild);
+    });
+    // 「会場から」が伝わりにくいので、トップのボタンと会場の見出しを「ライブ会場の近くで探す」に
+    document.querySelectorAll('#top a[href="#venue"]').forEach(a => { a.textContent = "ライブ会場の近くで探す"; });
+    (function(){ const t = document.querySelector("#venue .block-title"); if(t) t.innerHTML = 'ライブ<mark>会場の近く</mark>で探す'; })();
+    function apply(scroll){
+      const v = viewOf(location.hash);
+      hero.classList.toggle("rn-hidden", v !== "home");
+      const fe = document.querySelector(".rn-featured"); if(fe) fe.classList.toggle("rn-hidden", v !== "home");
+      pickD.classList.toggle("rn-hidden", v !== "home");
+      find.classList.toggle("rn-hidden", v !== "find");
+      SECTIONS.forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle("rn-hidden", v === "home" ? id !== "scene" : id !== v); });
+      bar.querySelectorAll("a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === tabOf(v)));
+      if(location.hash === "#scene"){ const sc = document.getElementById("scene"); if(sc) setTimeout(() => window.scrollTo(0, sc.getBoundingClientRect().top + window.scrollY - 8), 0); }
+      else if(scroll) window.scrollTo(0, 0);
+      fitLeads();
+      track(v);
+    }
+    window.addEventListener("hashchange", () => apply(true));
+    apply(false);
+    return;
+  }
+
   /* ---------- A案：1ページのまま、下部タブで表示を切り替え ---------- */
   if(L.variant === "A"){
     nav && nav.classList.add("rn-hidden");
@@ -3322,37 +3418,9 @@ loadData();
       { k: "scene", t: "推し活シーンで探す", s: "前乗り・感想戦・生誕祭" },
       { k: "all", wide: true, t: "すべての施設を見る", s: "エリア・タイプで絞り込み" }
     ];
-    const box = document.createElement("section");
-    box.className = "rn-entries";
-    box.innerHTML = `<h2>どこから探す？</h2><p class="lead">目的に合わせて選んでください</p><div class="rn-entry-grid">` +
-      E.map(x => `<a class="rn-entry${x.wide ? " wide" : ""}" href="${fileOf(x.k)}" data-entry="${x.k}"><span class="bg"></span><span class="shade"></span>
-        <span class="tx"><span class="ic">${ICON[x.k]}</span><b>${x.t}</b><small>${x.s}</small></span><span class="cnt" data-cnt="${x.k}"></span><span class="arr">›</span></a>`).join("") +
-      `</div>`;
+    const box = buildEntries(E, fileOf, "どこから探す？", "目的に合わせて選んでください");
     hero.after(box);
     buildPick(box);
-    document.addEventListener("hub:rendered", () => {
-      const cnt = { venue: venueList().length + "会場", all: allRows.length + "件", category: document.querySelectorAll("#categoryShelves .shelf").length + "ジャンル", scene: SCENES.length + "シーン" };
-      document.querySelectorAll("[data-cnt]").forEach(el => el.textContent = cnt[el.dataset.cnt] || "");
-      // 入口の背景写真：会場＝地図、やりたいこと＝カラオケ（DOS1）、すべて＝施設写真3枚のコラージュ
-      const withImg = allRows.filter(r => r.image);
-      const dos1 = withImg.find(r => String(gaFacilityCode(r.name)).toUpperCase() === "DOS1");
-      const karaoke = dos1 || withImg.find(r => r.conceptTags.some(t => /カラオケ/.test(t)));
-      const catImg = karaoke ? karaoke.image : (withImg[1] || {}).image;
-      const sceneImg = (withImg.find(r => r.image !== catImg) || {}).image;
-      const bg = { venue: ROUTE_MAP_IMAGE, category: catImg, scene: sceneImg };
-      box.querySelectorAll("[data-entry]").forEach(a => {
-        const u = bg[a.dataset.entry];
-        if(u) a.querySelector(".bg").style.backgroundImage = cssUrl(a.dataset.entry === "venue" ? u : imgW(u, 720));
-      });
-      const used = new Set([catImg, sceneImg]);
-      const pics = [...withImg].sort((a, b) => (b.score - a.score) || (a.order - b.order))
-        .map(r => r.image).filter(u => !used.has(u) && (used.add(u), true)).slice(0, 3);
-      const allBg = box.querySelector('[data-entry="all"] .bg');
-      if(allBg && pics.length){
-        allBg.classList.add("rn-collage");
-        allBg.innerHTML = pics.map(u => `<i style="background-image:${cssUrl(imgW(u, 480))}"></i>`).join("");
-      }
-    });
   }else if(L.variant === "B" && page === "home"){
     buildPick(document.querySelector(".rn-topbar") || hero);
   }
