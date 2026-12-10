@@ -1534,6 +1534,182 @@
     border-radius:999px;padding:7px 14px;pointer-events:none;transition:opacity .5s;}
   .rmi-hint.hide{opacity:0;}
   @media (min-width:700px){ .rmi-hint{display:none;} }
+  /* ===== リニューアル案：共通パーツ ===== */
+  .rn-hidden{display:none !important;}
+  /* 下部メニューバー（A・C案） */
+  .rn-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:space-around;
+    background:rgba(20,17,42,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
+  .rn-tabbar a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;
+    color:var(--ink-soft);font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:10.5px;padding:4px 0;border-radius:12px;}
+  .rn-tabbar a svg{width:24px;height:24px;}
+  .rn-tabbar a.on{color:#fff;}
+  .rn-tabbar a.on svg{color:var(--pink);filter:drop-shadow(0 0 6px var(--pink));}
+  .rn-has-tabbar body{padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+  .rn-has-tabbar .oshi-fab{bottom:calc(80px + env(safe-area-inset-bottom)) !important;}
+  .rn-has-tabbar .oshi-panel{bottom:calc(136px + env(safe-area-inset-bottom)) !important;}
+  /* 上部メニューバー（B案） */
+  .rn-topbar{position:sticky;top:0;z-index:40;background:rgba(20,17,42,.97);border-bottom:1px solid var(--line);}
+  .rn-topbar .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none;}
+  .rn-topbar .in::-webkit-scrollbar{display:none;}
+  .rn-topbar a{white-space:nowrap;text-decoration:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:13px;
+    color:var(--ink);padding:7px 13px;border-radius:999px;border:1px solid var(--line);}
+  .rn-topbar a.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 14px -2px var(--pink);}
+  .rn-topbar .brand{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--sky);border:none;padding:7px 6px 7px 2px;}
+  /* 下層ページの見出し */
+  .rn-pagehead{padding:22px 20px 4px;max-width:960px;margin:0 auto;}
+  .rn-pagehead .crumb{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);text-decoration:none;margin-bottom:6px;}
+  .rn-pagehead .crumb b{font-family:"Space Mono",monospace;color:var(--sky);letter-spacing:.12em;font-weight:700;}
+  .rn-sub .block{padding-top:6px;}
+  /* C案：短いトップ＋入口カード */
+  .rn-compact-hero .photo-hero{min-height:min(62vh, 520px) !important;}
+  .rn-compact-hero .hero-lead{display:none;}
+  .rn-compact-hero .hero-ctas{display:none;}
+  .rn-entries{max-width:960px;margin:0 auto;padding:22px 16px 6px;}
+  .rn-entries h2{margin:0 0 4px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:20px;color:var(--ink);text-align:center;}
+  .rn-entries .lead{margin:0 0 14px;text-align:center;font-size:12.5px;color:var(--ink-soft);}
+  .rn-entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (min-width:720px){.rn-entry-grid{grid-template-columns:repeat(4,1fr);}}
+  .rn-entry{position:relative;display:flex;flex-direction:column;gap:6px;min-height:132px;padding:14px 14px 12px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;color:var(--ink);overflow:hidden;}
+  .rn-entry::before,.rn-entry::after{content:"";position:absolute;top:64%;width:18px;height:18px;border-radius:50%;background:var(--bg);}
+  .rn-entry::before{left:-9px;} .rn-entry::after{right:-9px;}
+  .rn-entry .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--ec);color:#14112a;box-shadow:0 0 16px -4px var(--ec);}
+  .rn-entry .ic svg{width:20px;height:20px;}
+  .rn-entry b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;line-height:1.35;}
+  .rn-entry small{font-size:11px;color:var(--ink-soft);line-height:1.5;}
+  .rn-entry .cnt{position:absolute;right:12px;top:12px;font-family:"Space Mono",monospace;font-size:11px;color:var(--ec);}
+  .rn-pop{max-width:960px;margin:0 auto;padding:18px 0 8px;}
+  .rn-pop h3{margin:0 16px 10px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;color:var(--ink);}
+  .rn-pop .row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .rn-pop .row::-webkit-scrollbar{display:none;}
+  .rn-pop .row > *{flex:0 0 62%;max-width:240px;scroll-snap-align:start;}
+  .rn-pop .more{display:block;margin:4px 16px 0;text-align:center;font-size:13px;font-weight:700;color:var(--pink);text-decoration:none;}
+  /* 全案共通：施設一覧のコンパクト表示（2列） */
+  .rn-viewtoggle{display:flex;justify-content:flex-end;gap:6px;max-width:960px;margin:0 auto;padding:0 16px 8px;}
+  .rn-viewtoggle button{border:1px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;}
+  .rn-viewtoggle button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff;}
+  .rn-grid main#list{grid-template-columns:1fr 1fr !important;gap:10px !important;}
+  @media (min-width:700px){ .rn-grid main#list{grid-template-columns:repeat(3,1fr) !important;} }
+  .rn-grid #list .card .card-photo{aspect-ratio:4/3 !important;min-height:0 !important;}
+  .rn-grid #list .card .photo-concepts,.rn-grid #list .card .card-tags,.rn-grid #list .card .tk-card-stub,.rn-grid #list .card .toggle{display:none !important;}
+  .rn-grid #list .card .card-head{padding:8px 10px 10px !important;}
+  .rn-grid #list .card .card-name{font-size:12.5px !important;line-height:1.4 !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 !important;}
+  .rn-grid #list .card .photo-area{font-size:10px !important;padding:2px 7px 2px 5px !important;}
+  /* 全案共通：絞り込みチップは1行の横スクロールにして縦の長さを抑える */
+  .rn-on .filter-row{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);}
+  .rn-on .filter-row::-webkit-scrollbar{display:none;}
+  .rn-on .filter-row .chip{flex:0 0 auto;}
+  @media (max-width:480px){ .rn-topbar .brand{display:none;} .rn-topbar a{padding:7px 12px;font-size:12.5px;} .rn-topbar .in{justify-content:space-between;} }
+  /* 全案共通：広告で見た施設を最初に表示 */
+  .rn-featured{max-width:960px;margin:0 auto;padding:18px 16px 8px;}
+  .rn-featured .lbl{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:var(--sky);margin-bottom:8px;}
+  .rn-featured .lbl b{font-family:"Zen Maru Gothic",sans-serif;letter-spacing:0;font-size:13px;color:var(--ink);}
+  .rn-fcard{display:block;background:var(--card);border:2px solid var(--pink);border-radius:22px;overflow:hidden;box-shadow:0 0 24px -8px var(--pink);cursor:pointer;text-align:left;width:100%;padding:0;color:var(--ink);font:inherit;}
+  .rn-fcard .ph{aspect-ratio:16/10;background:#2a2350 center/cover no-repeat;}
+  .rn-fcard .bd{padding:12px 14px 14px;}
+  .rn-fcard .nm{margin:0 0 6px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;line-height:1.4;}
+  .rn-fcard .tg{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+  .rn-fcard .tg span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-soft);}
+  .rn-fcard .go{display:block;text-align:center;background:var(--pink);color:#fff;border-radius:999px;padding:11px 0;font-weight:900;font-family:"Zen Maru Gothic",sans-serif;font-size:14.5px;box-shadow:0 0 16px -4px var(--pink);}
+  .rn-near{margin-top:14px;}
+  .rn-near h4{margin:0 0 8px;font-family:"Zen Maru Gothic",sans-serif;font-size:14px;color:var(--ink);}
+  .rn-near .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
+  .rn-near .row::-webkit-scrollbar{display:none;}
+  .rn-near .row > *{flex:0 0 46%;max-width:200px;}
+  .rn-feat-on .photo-hero{min-height:min(40vh, 340px) !important;}
+  .rn-feat-on .rn-fcard .ph{aspect-ratio:16/8;}
+  /* ===== 11/26 フィードバック対応：メニューを目立たせる・スマホで押しやすく ===== */
+  /* 下メニュー（A・C案）：明るい背景＋選択中はピンクで塗る＋文字を大きく */
+  .rn-tabbar{background:#2a2452;border-top:2px solid var(--pink);box-shadow:0 -8px 24px rgba(0,0,0,.45);
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:6px;}
+  .rn-tabbar a{max-width:none;min-height:54px;justify-content:center;gap:3px;color:#e6e0ff;font-size:12px;font-weight:900;border-radius:16px;}
+  .rn-tabbar a svg{width:26px;height:26px;color:#fff;opacity:.85;}
+  .rn-tabbar a.on{background:var(--pink);color:#fff;box-shadow:0 0 18px -4px var(--pink);}
+  .rn-tabbar a.on svg{color:#fff;opacity:1;filter:none;}
+  .rn-has-tabbar body{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+  /* 上メニュー（B案）：4つを横幅いっぱいのボタンに */
+  .rn-topbar{background:#2a2452;border-bottom:2px solid var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+  .rn-topbar .in{display:grid !important;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;overflow:visible;}
+  .rn-topbar .brand{display:none !important;}
+  .rn-topbar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 2px !important;font-size:13px !important;
+    color:#e6e0ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;text-align:center;line-height:1.25;}
+  .rn-topbar a.on{background:var(--pink);border-color:var(--pink);color:#fff;}
+  /* 推しカラーボタンはスマホでは丸いアイコンだけにして、画面をふさがない */
+  @media (max-width:600px){
+    .oshi-fab{width:48px;height:48px;padding:0 !important;justify-content:center;font-size:0 !important;border-radius:50% !important;}
+    .oshi-fab svg{width:22px !important;height:22px !important;}
+    .rn-has-tabbar .oshi-fab{bottom:calc(96px + env(safe-area-inset-bottom)) !important;}
+    .rn-has-tabbar .oshi-panel{bottom:calc(152px + env(safe-area-inset-bottom)) !important;}
+  }
+  /* 下層ページの戻るリンクを押しやすく */
+  .rn-pagehead .crumb{font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;}
+  /* 会場タブ・並べ替え・絞り込みチップを指で押しやすい大きさに */
+  .rn-on .venue-tab{min-height:48px;}
+  .rn-on .chip{min-height:38px;padding-left:14px !important;padding-right:14px !important;font-size:13px !important;}
+  .rn-viewtoggle button{min-height:38px;padding:8px 14px;font-size:13px;}
+  /* 推しカラーはメニューの中のボタンに（浮いているボタンが施設カードに重ならないように） */
+  .rn-oshi-in-nav .oshi-fab{display:none !important;}
+  .rn-tabbar .rn-oshi{flex:0 0 58px;}
+  .rn-tabbar .rn-oshi svg{color:var(--pink);opacity:1;}
+  .rn-topbar .in{grid-template-columns:repeat(4,1fr) 50px !important;}
+  .rn-topbar .rn-oshi{flex-direction:column;gap:1px;font-size:10px !important;color:#e6e0ff;}
+  .rn-topbar .rn-oshi svg{width:20px;height:20px;color:var(--pink);}
+  .rn-oshi-bottom .oshi-panel{bottom:calc(92px + env(safe-area-inset-bottom)) !important;}
+  .rn-oshi-top .oshi-panel{top:74px !important;bottom:auto !important;}
+  /* ===== 11/26 フィードバック2：予約サイトへ直接・おすすめ・入口を目立たせる ===== */
+  .rn-fcard{cursor:default;}
+  .rn-fhead{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+  .rn-fhead .more{display:inline-block;font-size:12.5px;font-weight:700;color:var(--sky);}
+  .rn-fota{padding:4px 14px 14px;display:grid;gap:8px;}
+  .rn-fota p{margin:0;font-size:12px;color:var(--ink-soft);}
+  .rn-fota .book-btn{min-height:48px;}
+  .rn-pop h3{display:flex;align-items:baseline;gap:8px;}
+  .rn-pop h3 span{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:var(--sky);font-weight:700;}
+  /* C案の入口：写真付きの大きなボタン */
+  .rn-entry-grid{grid-template-columns:1fr 1fr !important;gap:10px !important;}
+  .rn-entry{min-height:150px !important;padding:0 !important;border:0 !important;border-radius:20px !important;justify-content:flex-end;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.8);isolation:isolate;}
+  .rn-entry.wide{grid-column:1 / -1;min-height:128px !important;}
+  .rn-entry::before,.rn-entry::after{display:none !important;}
+  .rn-entry .bg{position:absolute;inset:0;z-index:-2;background:#2a2350 center/cover no-repeat;transition:transform .4s ease;}
+  .rn-entry:active .bg{transform:scale(1.04);}
+  .rn-entry .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,17,42,.05) 0%,rgba(20,17,42,.55) 45%,rgba(20,17,42,.92) 100%);}
+  .rn-entry[data-entry="venue"] .bg{background-color:#f3eefc;background-size:cover;background-position:center 40%;}
+  .rn-entry[data-entry="venue"] .shade{background:linear-gradient(90deg,rgba(20,17,42,.92) 0%,rgba(20,17,42,.7) 55%,rgba(20,17,42,.15) 100%);}
+  .rn-entry[data-entry="all"] .shade{background:linear-gradient(90deg,var(--pink) 0%,color-mix(in srgb,var(--pink) 70%,transparent) 55%,rgba(20,17,42,.2) 100%);}
+  .rn-entry .tx{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 40px 14px 14px;}
+  .rn-entry .ic{width:30px !important;height:30px !important;border-radius:10px !important;background:var(--pink) !important;color:#fff !important;box-shadow:none !important;margin-bottom:4px;}
+  .rn-entry[data-entry="all"] .ic{background:#fff !important;color:var(--pink) !important;}
+  .rn-entry b{color:#fff;font-size:16.5px !important;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+  .rn-entry small{color:#f1ecff !important;font-size:11.5px !important;text-shadow:0 1px 6px rgba(0,0,0,.7);}
+  .rn-entry .cnt{top:10px !important;right:10px !important;background:rgba(20,17,42,.75);color:#fff !important;border-radius:999px;padding:3px 9px;font-size:11px !important;}
+  .rn-entry .arr{position:absolute;right:12px;bottom:14px;width:28px;height:28px;border-radius:50%;background:#fff;color:#14112a;display:grid;place-items:center;font-weight:900;font-size:18px;line-height:1;}
+  .rn-fota .book-btn{background:#fff !important;border:0 !important;border-radius:14px !important;padding:10px 12px !important;box-shadow:none !important;}
+  .rn-fota .book-btn .lbl{font-family:"Hiragino Sans","Noto Sans JP",sans-serif !important;font-size:14.5px !important;font-weight:800 !important;letter-spacing:0 !important;color:#14112a !important;}
+  .rn-fota .book-btn .dot{width:12px !important;height:12px !important;background:var(--ota, var(--pink)) !important;}
+  .rn-fota .book-btn .arrow{background:var(--ota, var(--pink)) !important;color:#fff !important;}
+  .rn-fota .book-btn.direct{background:var(--pink) !important;}
+  .rn-fota .book-btn.direct .lbl{color:#fff !important;}
+  .rn-feat-on .rn-fcard .ph{aspect-ratio:16/7 !important;}
+  /* 下メニューの5つを同じ幅で中央にそろえる */
+  .rn-tabbar{display:grid !important;grid-template-columns:repeat(5,1fr);gap:4px !important;padding-left:6px !important;padding-right:6px !important;}
+  .rn-tabbar a,.rn-tabbar .rn-oshi{flex:none !important;width:auto;min-width:0;max-width:none;align-items:center;justify-content:center;text-align:center;padding:4px 0 !important;}
+  .rn-tabbar a span{display:block;width:100%;text-align:center;white-space:nowrap;font-size:11px;letter-spacing:-.02em;}
+  /* 見出し下の説明文は「、」の位置で改行する */
+  .rn-on .block-lead .rn-ph{display:inline-block;}
+  .rn-oneline{white-space:nowrap !important;overflow:hidden;text-overflow:clip;letter-spacing:0 !important;max-width:100%;}
+
+/* C案「すべての施設を見る」：施設写真3枚を並べたコラージュ */
+.rn-entry .bg.rn-collage{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#2a2452}
+.rn-entry .bg.rn-collage i{display:block;background-size:cover;background-position:center}
+
+/* D案：下メニューは4つ（ホーム・施設を探す・すべての施設・推し色） */
+.rn-v-d .rn-tabbar{grid-template-columns:repeat(4,1fr) !important;}
+.rn-v-d .rn-find{padding-top:28px;min-height:70vh;}
+.rn-v-d #venue .rn-pagehead,.rn-v-d #category .rn-pagehead{padding:0 0 10px;}
+/* D案：施設ページは予約サイトのボタンを乗り換え案内より上に */
+.rn-v-d .sheet-ota-note{margin:2px 0 8px;font-size:12px;color:var(--ink-soft);}
+
 </style>
 </head>
 <body>
@@ -1652,6 +1828,7 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
 </div>
 
+<script>window.HUB_LAYOUT = { variant: "D", page: "home", noHero: false };</script>
 <script>
 /* ===== 設定エリア：ここだけ差し替えればOK ===== */
 const SHEET_ID = "1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg"; // GoogleスプレッドシートのID
@@ -1777,12 +1954,20 @@ const OPTIONAL_COLS = ["venue", "access", "popular", "publish"];
 //   大阪城ホール=電車22分（乗換1回）
 //   なんばHatch=徒歩10分
 // 「〇分」の数字で近い順に並び、「乗換なし」「徒歩」などの言葉でバッジが付きます
+// 会場名の表記ゆれをそろえる：設定（VENUES）の会場名と前方一致・部分一致すればその名前にする
+function canonVenue(name){
+  const n = String(name || "").replace(/\s+/g, "");
+  if(!n) return name;
+  const hit = VENUES.find(v => v.name.replace(/\s+/g, "") === n)
+    || VENUES.find(v => { const k = v.name.replace(/\s+/g, ""); return n.length >= 3 && (k.startsWith(n) || n.startsWith(k)); });
+  return hit ? hit.name : name;
+}
 function parseAccess(str){
   const out = {};
   normalize(str).split(/[;；\n]/).map(x => x.trim()).filter(Boolean).forEach(line => {
     const m = line.match(/^(.+?)\s*[=＝:：]\s*(.+)$/);
     if(!m) return;
-    const venue = m[1].trim(), text = m[2].trim();
+    const venue = canonVenue(m[1].trim()), text = m[2].trim();
     const mm = text.match(/(\d+)\s*分/);
     out[venue] = { text, min: mm ? parseInt(mm[1], 10) : null };
   });
@@ -1911,7 +2096,7 @@ async function applyCsv(text, source){
       areaTags: splitTags(r[COLS.area]),
       typeTags: splitTags(r[COLS.type]),
       conceptTags: splitTags(r[COLS.concept]),
-      venueTags: splitTags(r[COLS.venue]),
+      venueTags: splitTags(r[COLS.venue]).map(canonVenue),
       access: parseAccess(r[COLS.access]),
       score: parseFloat(normalize(r[COLS.popular]).replace(/[^\d.]/g, "")) || 0,
       image: normalize(r[COLS.image]),
@@ -1954,11 +2139,12 @@ async function applyCsv(text, source){
   buildFilters();
   render();
   hubReady(source);
+  document.dispatchEvent(new CustomEvent("hub:rendered"));
   return true;
 }
 
 /* ---------- 表示速度の計測（GA4） ---------- */
-const HUB_VERSION = "v2";
+const HUB_VERSION = "v3-d";
 const HUB_CONN = (() => { const c = navigator.connection || {}; return { conn: c.effectiveType || "unknown", save_data: c.saveData ? "on" : "off", lite: window.HUB_LITE ? "on" : "off", sw: ("serviceWorker" in navigator) && navigator.serviceWorker.controller ? "on" : "off" }; })();
 let __hubReadyAt = 0;
 function hubReady(source){
@@ -2059,6 +2245,7 @@ function cssUrl(u){ return "url('" + String(u).replace(/'/g, "%27") + "')"; }
 
 let heroTimer = null;
 function renderHero(){
+  if(window.HUB_LAYOUT && window.HUB_LAYOUT.noHero) return;
   const src = HERO_IMAGES.length ? HERO_IMAGES : (allRows.length ? sheetImages() : (HERO_FIRST_IMAGE ? [HERO_FIRST_IMAGE] : []));
   const imgs = src.slice(0, window.HUB_LITE ? 1 : 3).map(u => imgW(u, 960));
   const wrap = document.getElementById("heroSlides");
@@ -2819,10 +3006,10 @@ function openSheet(idx){
     <div class="sheet-body">
       <p class="card-name" id="sheetTitle">${escapeHtml(r.name)}</p>
       <div class="card-tags">${tagsHtml(r)}</div>
-      ${venues}
       ${buttons
-        ? '<div class="body-label">予約サイトを選ぶ</div>' + buttons
+        ? '<div class="body-label">空室・料金を見る</div><p class="sheet-ota-note">各予約サイトで最新の空室・料金を確認できます</p>' + buttons
         : '<p class="preparing">現在ご予約リンクを準備中です</p>'}
+      ${venues}
     </div>`;
   lastFocus = document.activeElement;
   const bd = document.getElementById("sheetBackdrop");
@@ -2924,6 +3111,323 @@ function applyOshi(key, track){
 
 renderHero();   // データを待たずにトップ写真を表示
 loadData();
+/* ===== リニューアル案：ページ構成の切り替え ===== */
+(function(){
+  const L = window.HUB_LAYOUT || {};
+  const root = document.documentElement;
+  root.classList.add("rn-on");
+  const $ = (s) => document.querySelector(s);
+  const ICON = {
+    home: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>',
+    venue: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+    category: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21l4.5-12 7.5 7.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 4.5c.6 1.6-.4 2.6-1.4 3M19.5 11c-1.6-.6-2.6.4-3 1.4M15 8.5l4-4"/><circle cx="17.5" cy="3" r="1.2"/><circle cx="21" cy="7" r="1.2"/><circle cx="10" cy="3.5" r="1"/></svg>',
+    all: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+    scene: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg>'
+  };
+  const LABEL = { home: "ホーム", scene: "推し活シーン", venue: "会場から", category: "やりたいこと", all: "すべての施設" };
+  const SHORT = { home: "ホーム", venue: "会場", category: "やりたいこと", all: "すべて" };
+  const TITLE = {
+    venue: ["EVENT VENUE", "行きたい会場から選ぶ"], category: ["CATEGORY", "やりたいことで選ぶ"],
+    all: ["ALL STAYS", "すべての施設から探す"], scene: ["OSHI SCENE", "推し活シーンから選ぶ"]
+  };
+  const SECTIONS = ["scene", "venue", "category", "all"];
+  const nav = $(".jump-nav");
+  const hero = $("#top");
+
+  function tabbar(items, hrefOf, current){
+    const bar = document.createElement("nav");
+    bar.className = "rn-tabbar"; bar.setAttribute("aria-label", "メニュー");
+    bar.innerHTML = items.map(k => `<a href="${hrefOf(k)}" data-k="${k}" class="${k === current ? "on" : ""}">${ICON[k]}<span>${LABEL[k]}</span></a>`).join("");
+    document.body.appendChild(bar);
+    root.classList.add("rn-has-tabbar");
+    return bar;
+  }
+  function pageHead(k, homeHref){
+    const h = document.createElement("div");
+    h.className = "rn-pagehead";
+    h.innerHTML = `<a class="crumb" href="${homeHref}"><b>OSHI STAY OSAKA</b>‹ トップへ</a>`;
+    return h;
+  }
+  function addOshiButton(nav, top){
+    const fab = document.getElementById("oshiFab");
+    if(!fab || !nav) return;
+    const b = document.createElement("a");
+    b.href = "#"; b.className = "rn-oshi"; b.setAttribute("role", "button"); b.setAttribute("aria-label", "推しカラーを選ぶ");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.8-9.2C.5 8.3 2.6 4 6.6 4c2.2 0 3.7 1.3 5.4 3.2C13.7 5.3 15.2 4 17.4 4c4 0 6.1 4.3 4.4 7.8C19.5 16.4 12 21 12 21z"/></svg><span>推し色</span>';
+    b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); fab.click(); });
+    (nav.querySelector(".in") || nav).appendChild(b);
+    root.classList.add("rn-oshi-in-nav", top ? "rn-oshi-top" : "rn-oshi-bottom");
+  }
+  function track(k){ if(typeof gtag === "function") gtag("event", "menu_view", { view: k, layout: L.variant }); }
+
+  /* 全案共通：見出し下の説明文はスマホでは必ず1行で表示（短い文に＋画面幅に合わせて文字サイズを自動調整） */
+  const LEAD_SHORT = {
+    venue: "会場を選ぶと、行きやすい施設が表示されます",
+    category: "カラオケ・サウナ・BBQなど、お楽しみ別にご紹介"
+  };
+  const leads = [...document.querySelectorAll(".block-lead")];
+  leads.forEach(p => { const sec = p.closest("section"); const t = sec && LEAD_SHORT[sec.id]; if(t) p.textContent = t; });
+  function fitLeads(){
+    const mobile = window.matchMedia("(max-width:600px)").matches;
+    leads.forEach(p => {
+      p.style.fontSize = ""; p.classList.toggle("rn-oneline", mobile);
+      if(!mobile || !p.offsetParent) return;
+      let size = parseFloat(getComputedStyle(p).fontSize) || 13.5;
+      size = Math.min(size, 13.5);
+      p.style.fontSize = size + "px";
+      while(p.scrollWidth > p.clientWidth + 1 && size > 9.5){ size -= 0.5; p.style.fontSize = size + "px"; }
+    });
+  }
+  fitLeads();
+  window.addEventListener("resize", fitLeads);
+  window.addEventListener("hashchange", () => setTimeout(fitLeads, 0));
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitLeads);
+
+  /* 全案共通：施設一覧の表示切替（コンパクト2列／大きく） */
+  (function(){
+    const line = document.getElementById("countLine");
+    if(!line) return;
+    let mode = "grid";
+    try{ mode = localStorage.getItem("rnListView") || "grid"; }catch(e){}
+    const box = document.createElement("div");
+    box.className = "rn-viewtoggle";
+    box.innerHTML = '<button type="button" data-m="grid">コンパクト</button><button type="button" data-m="large">大きく表示</button>';
+    line.after(box);
+    const set = (m, t) => {
+      root.classList.toggle("rn-grid", m === "grid");
+      box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+      try{ localStorage.setItem("rnListView", m); }catch(e){}
+      if(t && typeof gtag === "function") gtag("event", "list_view_mode", { mode: m, layout: L.variant });
+    };
+    box.addEventListener("click", (e) => { const b = e.target.closest("button"); if(b) set(b.dataset.m, true); });
+    set(mode, false);
+  })();
+
+  /* 全案共通：広告で見た施設を最初に表示（?f=施設コード、または utm_content に含まれる施設コード） */
+  const FEATURED = (function(){
+    const q = new URLSearchParams(location.search);
+    const direct = (q.get("f") || q.get("facility") || "").trim().toUpperCase();
+    const tokens = direct ? [direct] : (q.get("utm_content") || "").toUpperCase().split(/[_\-\s,]+/).filter(Boolean);
+    return tokens;
+  })();
+  let featuredEl = null, featuredSent = false;
+  if(FEATURED.length){
+    root.classList.add("rn-compact-hero", "rn-feat-on");
+    document.addEventListener("hub:rendered", () => {
+      const r = allRows.find(x => FEATURED.includes(String(gaFacilityCode(x.name)).toUpperCase()));
+      if(!r){ root.classList.remove("rn-feat-on"); if(!(L.variant === "C" && (L.page || "home") === "home")) root.classList.remove("rn-compact-hero"); return; }
+      const idx = allRows.indexOf(r), code = gaFacilityCode(r.name);
+      const near = allRows.filter(x => x !== r && x.area && x.area === r.area).slice(0, 6);
+      const tags = [r.area, ...r.typeTags, ...r.conceptTags].filter(Boolean).slice(0, 5);
+      const otas = OTA_LABELS.filter(o => r[o.key]);
+      const html = `<div class="lbl">PICK UP <b>お探しのお部屋</b></div>
+        <div class="rn-fcard" data-facility="${escapeHtml(code)}">
+          <button type="button" class="rn-fhead" onclick="rnFeaturedOpen(${idx})" aria-label="${escapeHtml(r.name)}の詳しい情報">
+            <div class="ph" ${r.image ? `style="background-image:${escapeHtml(cssUrl(imgW(r.image, 960)))}"` : ""}></div>
+            <div class="bd"><p class="nm">${escapeHtml(r.name)}</p>
+              <div class="tg">${tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</div>
+              <span class="more">アクセス・詳しい情報を見る ›</span></div>
+          </button>
+          ${otas.length ? `<div class="rn-fota"><p>空室・料金は各予約サイトで確認できます</p>
+            ${otas.map(o => `<a class="book-btn ${o.cls}" href="${escapeHtml(r[o.key])}" target="_blank" rel="noopener" data-facility="${escapeHtml(code)}">${o.key === "direct" ? "" : '<span class="dot"></span>'}<span class="lbl">${escapeHtml(o.label.replace("で予約", "で空室・料金を見る"))}</span><span class="arrow">›</span></a>`).join("")}</div>` : ""}
+        </div>
+        ${near.length ? `<div class="rn-near"><h4>${escapeHtml(r.area)}のほかの施設</h4><div class="row">${near.map(miniCard).join("")}</div></div>` : ""}`;
+      if(!featuredEl){
+        featuredEl = document.createElement("section");
+        featuredEl.className = "rn-featured";
+        const after = document.querySelector(".rn-topbar") && document.querySelector(".rn-topbar").previousElementSibling === hero ? document.querySelector(".rn-topbar") : hero;
+        after.after(featuredEl);
+      }
+      featuredEl.innerHTML = html;
+      if(!featuredSent && typeof gtag === "function"){ featuredSent = true; gtag("event", "featured_view", { facility: code, layout: L.variant }); }
+    });
+  }
+  window.rnFeaturedOpen = (idx) => {
+    if(typeof gtag === "function") gtag("event", "featured_click", { facility: gaFacilityCode(allRows[idx].name), layout: L.variant });
+    openSheet(idx);
+  };
+
+
+  /* 写真付きの入口ボタン（C案のトップ・D案の「施設を探す」） */
+  function buildEntries(E, hrefOf, title, lead){
+    const box = document.createElement("section");
+    box.className = "rn-entries";
+    box.innerHTML = `<h2>${title}</h2><p class="lead">${lead}</p><div class="rn-entry-grid">` +
+      E.map(x => `<a class="rn-entry${x.wide ? " wide" : ""}" href="${hrefOf(x.k)}" data-entry="${x.k}"><span class="bg"></span><span class="shade"></span>
+        <span class="tx"><span class="ic">${ICON[x.k]}</span><b>${x.t}</b><small>${x.s}</small></span><span class="cnt" data-cnt="${x.k}"></span><span class="arr">›</span></a>`).join("") +
+      `</div>`;
+    let done = false;
+    function fill(){
+      if(!allRows.length) return;
+      const cnt = { venue: venueList().length + "会場", all: allRows.length + "件", category: document.querySelectorAll("#categoryShelves .shelf").length + "ジャンル", scene: SCENES.length + "シーン" };
+      box.querySelectorAll("[data-cnt]").forEach(el => el.textContent = cnt[el.dataset.cnt] || "");
+      if(done) return; done = true;
+      // 入口の背景写真：会場＝地図、やりたいこと＝カラオケ（DOS1）、すべて＝施設写真3枚のコラージュ
+      const withImg = allRows.filter(r => r.image);
+      const dos1 = withImg.find(r => String(gaFacilityCode(r.name)).toUpperCase() === "DOS1");
+      const karaoke = dos1 || withImg.find(r => r.conceptTags.some(t => /カラオケ/.test(t)));
+      const catImg = karaoke ? karaoke.image : (withImg[1] || {}).image;
+      const sceneImg = (withImg.find(r => r.image !== catImg) || {}).image;
+      const bg = { venue: ROUTE_MAP_IMAGE, category: catImg, scene: sceneImg };
+      box.querySelectorAll("[data-entry]").forEach(a => {
+        const u = bg[a.dataset.entry];
+        if(u) a.querySelector(".bg").style.backgroundImage = cssUrl(a.dataset.entry === "venue" ? u : imgW(u, 720));
+      });
+      const used = new Set([catImg, sceneImg]);
+      const pics = [...withImg].sort((a, b) => (b.score - a.score) || (a.order - b.order))
+        .map(r => r.image).filter(u => !used.has(u) && (used.add(u), true)).slice(0, 3);
+      const allBg = box.querySelector('[data-entry="all"] .bg');
+      if(allBg && pics.length){
+        allBg.classList.add("rn-collage");
+        allBg.innerHTML = pics.map(u => `<i style="background-image:${cssUrl(imgW(u, 480))}"></i>`).join("");
+      }
+    }
+    document.addEventListener("hub:rendered", fill);
+    setTimeout(fill, 0);
+    return box;
+  }
+
+  /* ---------- D案：A案の速さ＋C案の入口（下メニュー「施設を探す」） ---------- */
+  if(L.variant === "D"){
+    root.classList.add("rn-v-d");
+    nav && nav.classList.add("rn-hidden");
+    ICON.find = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+    LABEL.find = "施設を探す";
+    const VIEWS = { "#find": "find", "#venue": "venue", "#category": "category", "#all": "all" };
+    const viewOf = (h) => VIEWS[h] || "home";
+    const tabOf = (v) => (v === "venue" || v === "category") ? "find" : v;
+    const bar = tabbar(["home", "find", "all"], (k) => k === "home" ? "#top" : "#" + k, tabOf(viewOf(location.hash)));
+    addOshiButton(bar, false);
+    const ED = [
+      { k: "venue", wide: true, t: "ライブ会場の近くで探す", s: "京セラドーム・大阪城ホールなど、行く会場から近い施設" },
+      { k: "category", t: "やりたいことで探す", s: "カラオケ・サウナ・BBQ" },
+      { k: "scene", t: "推し活シーンで探す", s: "前乗り・感想戦・生誕祭" },
+      { k: "all", wide: true, t: "すべての施設を見る", s: "エリア・タイプで絞り込み" }
+    ];
+    const find = buildEntries(ED, (k) => "#" + k, "どこから探す？", "目的に合わせて選んでください");
+    find.id = "find"; find.classList.add("rn-find");
+    const pickD = buildPick(hero);
+    pickD.after(find);
+    // 会場・やりたいことの画面には「探し方を選ぶ」に戻るボタン
+    ["venue", "category"].forEach(id => {
+      const sec = document.getElementById(id); if(!sec) return;
+      const h = document.createElement("div"); h.className = "rn-pagehead";
+      h.innerHTML = '<a class="crumb" href="#find">‹ 探し方を選ぶ</a>';
+      sec.insertBefore(h, sec.firstChild);
+    });
+    // 「会場から」が伝わりにくいので、トップのボタンと会場の見出しを「ライブ会場の近くで探す」に
+    document.querySelectorAll('#top a[href="#venue"]').forEach(a => { a.textContent = "ライブ会場の近くで探す"; });
+    (function(){ const t = document.querySelector("#venue .block-title"); if(t) t.innerHTML = 'ライブ<mark>会場の近く</mark>で探す'; })();
+    function apply(scroll){
+      const v = viewOf(location.hash);
+      hero.classList.toggle("rn-hidden", v !== "home");
+      const fe = document.querySelector(".rn-featured"); if(fe) fe.classList.toggle("rn-hidden", v !== "home");
+      pickD.classList.toggle("rn-hidden", v !== "home");
+      find.classList.toggle("rn-hidden", v !== "find");
+      SECTIONS.forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle("rn-hidden", v === "home" ? id !== "scene" : id !== v); });
+      bar.querySelectorAll("a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === tabOf(v)));
+      if(location.hash === "#scene"){ const sc = document.getElementById("scene"); if(sc) setTimeout(() => window.scrollTo(0, sc.getBoundingClientRect().top + window.scrollY - 8), 0); }
+      else if(scroll) window.scrollTo(0, 0);
+      fitLeads();
+      track(v);
+    }
+    window.addEventListener("hashchange", () => apply(true));
+    apply(false);
+    return;
+  }
+
+  /* ---------- A案：1ページのまま、下部タブで表示を切り替え ---------- */
+  if(L.variant === "A"){
+    nav && nav.classList.add("rn-hidden");
+    const viewOf = (h) => ({ "#venue": "venue", "#category": "category", "#all": "all" })[h] || "home";
+    const bar = tabbar(["home", "venue", "category", "all"], (k) => k === "home" ? "#top" : "#" + k, viewOf(location.hash));
+    addOshiButton(bar, false);
+    function apply(scroll){
+      const v = viewOf(location.hash);
+      hero.classList.toggle("rn-hidden", v !== "home");
+      const fe = document.querySelector(".rn-featured"); if(fe) fe.classList.toggle("rn-hidden", v !== "home");
+      const pk = document.querySelector(".rn-pop"); if(pk) pk.classList.toggle("rn-hidden", v !== "home");
+      SECTIONS.forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle("rn-hidden", v === "home" ? id !== "scene" : id !== v); });
+      bar.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.k === v));
+      if(scroll) window.scrollTo(0, 0);
+      track(v);
+    }
+    const pickA = buildPick(hero);
+    window.addEventListener("hashchange", () => apply(true));
+    apply(false);
+    return;
+  }
+
+  /* ---------- B案・C案：機能ごとに別ページ ---------- */
+  const page = L.page || "home";
+  const fileOf = (k) => ({ home: "index.html", scene: L.variant === "C" ? "scene.html" : "index.html#scene",
+                            venue: "venue.html", category: "category.html", all: "all.html" })[k];
+  root.classList.add(page === "home" ? "rn-home" : "rn-sub");
+  // 表示するセクション
+  const show = page === "home" ? (L.variant === "B" ? ["scene"] : []) : [page];
+  SECTIONS.forEach(id => { const el = document.getElementById(id); if(el && !show.includes(id)) el.classList.add("rn-hidden"); });
+  if(page !== "home") hero.classList.add("rn-hidden");
+  nav && nav.classList.add("rn-hidden");
+  // このページにない場所へのリンク（#venue など）は該当ページへ
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    const id = a.getAttribute("href").slice(1);
+    const el = document.getElementById(id);
+    if(el && !el.classList.contains("rn-hidden")) return;
+    const k = id === "top" ? "home" : id;
+    if(fileOf(k)){ e.preventDefault(); location.href = fileOf(k); }
+  }, true);
+
+  if(L.variant === "B"){
+    const bar = document.createElement("nav");
+    bar.className = "rn-topbar"; bar.setAttribute("aria-label", "メニュー");
+    bar.innerHTML = `<div class="in"><a class="brand" href="index.html">OSHI STAY</a>` +
+      ["home", "venue", "category", "all"].map(k => `<a href="${fileOf(k)}" class="${k === page ? "on" : ""}">${SHORT[k]}</a>`).join("") + `</div>`;
+    if(page === "home") hero.after(bar); else document.body.insertBefore(bar, document.body.firstChild);
+    addOshiButton(bar, true);
+  }else{
+    addOshiButton(tabbar(["home", "venue", "category", "all"], fileOf, page), false);
+  }
+
+  if(page !== "home"){
+    const sec = document.getElementById(page);
+    sec.parentNode.insertBefore(pageHead(page, "index.html"), sec);
+  }
+
+  /* 全案共通：トップに「おすすめの施設」を横スクロールで直接表示 */
+  function buildPick(after){
+    const pop = document.createElement("section");
+    pop.className = "rn-pop";
+    pop.innerHTML = `<h3><span>RECOMMEND</span>おすすめの施設</h3><div class="row" data-pick></div><a class="more" href="${L.variant === "A" ? "#all" : "all.html"}">すべての施設を見る ›</a>`;
+    after.after(pop);
+    document.addEventListener("hub:rendered", () => {
+      const rows = [...allRows].filter(r => r.image).sort((a, b) => (b.score - a.score) || (a.order - b.order)).slice(0, 8);
+      pop.querySelector("[data-pick]").innerHTML = rows.map(miniCard).join("");
+    });
+    return pop;
+  }
+  const isHome = L.variant === "A" || page === "home";
+
+  /* C案のトップ：短いヒーロー＋写真付きの入口＋おすすめの施設 */
+  if(L.variant === "C" && page === "home"){
+    root.classList.add("rn-compact-hero");
+    const E = [
+      { k: "venue", wide: true, t: "行きたい会場から探す", s: "京セラドーム・大阪城ホールなど。地図で会場をタップ" },
+      { k: "category", t: "やりたいことで探す", s: "カラオケ・サウナ・BBQ" },
+      { k: "scene", t: "推し活シーンで探す", s: "前乗り・感想戦・生誕祭" },
+      { k: "all", wide: true, t: "すべての施設を見る", s: "エリア・タイプで絞り込み" }
+    ];
+    const box = buildEntries(E, fileOf, "どこから探す？", "目的に合わせて選んでください");
+    hero.after(box);
+    buildPick(box);
+  }else if(L.variant === "B" && page === "home"){
+    buildPick(document.querySelector(".rn-topbar") || hero);
+  }
+  track(page);
+})();
+
+
 </script>
 </body>
 </html>

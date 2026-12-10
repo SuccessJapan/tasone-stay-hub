@@ -2,7 +2,7 @@
    ・2回目以降はページ・地図・写真・フォントを端末に保存した分から即表示
    ・施設データとページ本体は「最新を取りに行き、3秒で返ってこなければ保存分を表示」
    ・内容を変えたら下の VERSION を書き換えると、古い保存分は自動で消えます */
-const VERSION = "oshi-hub-v1";
+const VERSION = "oshi-hub-v2";
 const CORE = VERSION + "-core";      // ページ本体・地図
 const DATA = VERSION + "-data";      // 施設データ（スプレッドシート）
 const MEDIA = VERSION + "-media";    // 写真・フォント・ライブラリ
