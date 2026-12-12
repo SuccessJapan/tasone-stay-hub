@@ -81,6 +81,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gx-oshi i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
 .gx-foot{padding:30px 18px 20px;text-align:center;font-size:11px;color:var(--sub)}
 .gx-foot b{display:block;font-family:"Inter",Arial,sans-serif;letter-spacing:.24em;font-size:11px;color:var(--fg);margin-bottom:4px}
+.ph[data-noimg]{background:linear-gradient(150deg,#3a3a3c,#1c1c1e);position:relative}
+.ph[data-noimg]::after{content:"PHOTO COMING SOON";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 9.5px Inter,Arial,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45)}
 
 :root{--bg:#fff;--fg:#111;--sub:#8a8a8a;--line:#e5e5e5;--card:#fff;--r:10px}
 .b-hero{position:relative;height:92svh;min-height:600px;max-height:860px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#222}
@@ -233,9 +235,11 @@ function imgW(u, w){
   u = String(u || "");
   if(/bstatic\.com\/.*\/max1024x768\//.test(u) && w <= 720) return u.replace("/max1024x768/", "/max500/");
   if(!/muscache\.com/.test(u)) return u;
+  // Airbnbの写真は決まった幅（240/320/480/720/960/1200/1440）しか返さないので、その中から選ぶ
+  w = [240, 320, 480, 720, 960, 1200, 1440].find(x => x >= w) || 1440;
   return /[?&]im_w=\d+/.test(u) ? u.replace(/([?&]im_w=)\d+/, "$1" + w) : u + (u.includes("?") ? "&" : "?") + "im_w=" + w;
 }
-const bg = (u, w) => u ? `style="background-image:url('${esc(imgW(u, w)).replace(/'/g, "%27")}')"` : "";
+const bg = (u, w) => u ? `style="background-image:url('${esc(imgW(u, w)).replace(/'/g, "%27")}')"` : `data-noimg="1"`;
 
 let ROWS = [], AREAS = [], ready = false;
 function build(text){
