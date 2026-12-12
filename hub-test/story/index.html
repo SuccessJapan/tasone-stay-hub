@@ -83,6 +83,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gx-foot b{display:block;font-family:"Inter",Arial,sans-serif;letter-spacing:.24em;font-size:11px;color:var(--fg);margin-bottom:4px}
 .ph[data-noimg]{background:linear-gradient(150deg,#3a3a3c,#1c1c1e);position:relative}
 .ph[data-noimg]::after{content:"PHOTO COMING SOON";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 9.5px Inter,Arial,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45)}
+.gx-card b.nm{font-family:inherit;font-weight:700;font-size:13px;line-height:1.45;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+.gx-sh-in h2.fn{font-family:inherit;font-weight:800;font-size:21px;line-height:1.4;margin-top:4px}
 
 :root{--bg:#fff;--fg:#111;--sub:#888;--line:#e6e6e6;--card:#fff;--r:14px}
 .s-hero{position:relative;height:92svh;min-height:600px;max-height:860px;color:#fff;overflow:hidden;background:#222}
@@ -135,7 +137,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gx-tab a[data-k="oshi"] svg{color:#ff8fbf}
 
 </style></head>
-<body class="t-story">
+<body class="t-story ">
 <main id="gxMain"></main>
 <nav class="gx-tab" aria-label="メニュー"><a href="#" data-k="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>ホーム</a><a href="#find" data-k="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>施設を探す</a><a href="#all" data-k="all"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>すべての施設</a><a href="../../oshi/" data-k="oshi" data-oshi="tabbar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.8-9.2C.5 8.3 2.6 4 6.6 4c2.2 0 3.7 1.3 5.4 3.2C13.7 5.3 15.2 4 17.4 4c4 0 6.1 4.3 4.4 7.8C19.5 16.4 12 21 12 21z"/></svg>推し活</a></nav>
 <div id="gxSheet" class="gx-sheet"></div>
@@ -206,6 +208,9 @@ const OTA = [
 ];
 const AREA_EN = { "梅田":"UMEDA", "なんば":"NAMBA", "心斎橋":"SHINSAIBASHI", "新大阪":"SHIN-OSAKA", "鶴橋":"TSURUHASHI", "京橋":"KYOBASHI",
   "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"USJ", "天満":"TENMA", "中津":"NAKATSU" };
+const AREA_SPOTS = { "なんば": "道頓堀・黒門市場・通天閣", "梅田": "梅田スカイビル・グランフロント大阪・天神橋筋商店街", "心斎橋": "心斎橋筋商店街・アメリカ村・道頓堀",
+  "新大阪": "新大阪駅（新幹線）・淀川河川敷", "鶴橋": "鶴橋商店街・大阪コリアタウン", "京橋": "大阪城公園・大阪城ホール", "USJ": "ユニバーサル・スタジオ・ジャパン",
+  "長居": "ヤンマースタジアム長居・長居公園", "玉造": "大阪城公園", "野田": "福島・中之島", "本町": "靱公園・心斎橋", "桃谷": "大阪コリアタウン" };
 const STYLE = [
   { key: "カラオケ", en: "KARAOKE", ja: "カラオケ付き", match: /カラオケ/ },
   { key: "サウナ",   en: "SAUNA",   ja: "サウナ付き",   match: /サウナ/ },
@@ -260,7 +265,7 @@ function build(text){
   AREAS = [...big.sort((a, b) => b.rows.length - a.rows.length), ...small.sort((a, b) => b.rows.length - a.rows.length)].map(a => {
     const ja = a.tag.replace(/\(.*?\)/g, "").replace(/エリア$/, "");
     const subs = [...new Set(a.rows.map(r => r.station))].filter(s => s && s !== a.tag).slice(0, 3);
-    return Object.assign(a, { ja, en: AREA_EN[ja] || ja, subs, img: (a.rows.find(r => r.image) || {}).image });
+    return Object.assign(a, { ja, en: AREA_EN[ja] || ja, subs, spots: AREA_SPOTS[ja] || "", img: (a.rows.find(r => r.image) || {}).image });
   });
   // 写真の重複を減らす
   const used = new Set();
@@ -268,12 +273,14 @@ function build(text){
   return true;
 }
 const styleRows = (s) => ROWS.filter(r => s.type ? r.typeTags.some(t => s.match.test(t)) : r.conceptTags.some(t => s.match.test(t)));
+// 表示するタグ：設備（カラオケ・サウナなど）と「パーティー」「グループステイ」。「コンセプト」は出さない
+const amen = (r) => [...new Set(r.conceptTags.concat(r.typeTags))].filter(t => !/^コンセプト$/.test(t));
 const picks = () => [...ROWS].filter(r => r.image).sort((a, b) => (b.score - a.score) || (a.order - b.order));
 
 /* ---------- 部品 ---------- */
 function card(r, w){
   return `<button type="button" class="gx-card" data-code="${esc(r.code)}"><span class="ph" ${bg(r.image, w || 480)}></span>
-    <span class="tx"><small>${esc(r.station)}</small><b>${esc(r.code)}</b><em>${esc(r.conceptTags.concat(r.typeTags).slice(0, 2).join("・"))}</em></span></button>`;
+    <span class="tx"><small>${esc(r.station)}</small><b class="nm">${esc(r.name)}</b>${amen(r).length ? `<em>${esc(amen(r).join("・"))}</em>` : ""}</span></button>`;
 }
 function otaButtons(r, where){
   const list = OTA.filter(o => r[o.key]);
@@ -286,27 +293,28 @@ const VIEW = { name: "home", arg: "" };
 function parseHash(){
   const h = decodeURIComponent(location.hash.slice(1));
   const [n, a] = h.split("=");
-  VIEW.name = ["find", "area", "style", "all"].includes(n) ? n : "home"; VIEW.arg = a || "";
+  VIEW.name = ["find", "areas", "styles", "area", "style", "all"].includes(n) ? n : "home"; VIEW.arg = a || "";
 }
 const main = () => $("#gxMain");
 function render(){
   parseHash();
-  $$(".gx-tab a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === (VIEW.name === "area" || VIEW.name === "style" ? "find" : VIEW.name)));
+  const tk = T.tabOf ? T.tabOf(VIEW) : (VIEW.name === "area" || VIEW.name === "style" ? "find" : VIEW.name);
+  $$(".gx-tab a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === tk));
   document.documentElement.dataset.view = VIEW.name;
   if(!ready){ main().innerHTML = `<div class="gx-loading">読み込み中…</div>`; return; }
   const v = VIEW.name;
-  main().innerHTML = v === "home" ? T.home() : v === "find" ? T.find() : v === "all" ? listView("all") : listView(v, VIEW.arg);
+  main().innerHTML = v === "home" ? T.home() : v === "find" ? T.find() : (v === "areas" && T.areas) ? T.areas() : (v === "styles" && T.styles) ? T.styles() : v === "all" ? listView("all") : listView(v, VIEW.arg);
   if(v === "home" && T.after) T.after();
   track("menu_view", { view: v, arg: VIEW.arg });
 }
 function listView(kind, arg){
   let rows = ROWS, title = "ALL STAYS", sub = "すべての施設", back = "";
-  if(kind === "area"){ const a = AREAS.find(x => x.tag === arg) || {}; rows = a.rows || []; title = a.en || arg; sub = (a.ja || arg) + "の施設"; back = "#find"; }
-  if(kind === "style"){ const s = STYLE.find(x => x.key === arg) || STYLE[0]; rows = styleRows(s); title = s.en; sub = s.ja + "の施設"; back = "#find"; }
+  if(kind === "area"){ const a = AREAS.find(x => x.tag === arg) || {}; rows = a.rows || []; title = a.en || arg; sub = (a.ja || arg) + "の施設"; back = T.areaBack || "#find"; }
+  if(kind === "style"){ const s = STYLE.find(x => x.key === arg) || STYLE[0]; rows = styleRows(s); title = s.en; sub = s.ja + "の施設"; back = T.styleBack || "#find"; }
   const chipsA = AREAS.map(a => `<a class="gx-chip${kind === "area" && a.tag === arg ? " on" : ""}" href="#area=${encodeURIComponent(a.tag)}">${esc(a.ja)}<i>${a.rows.length}</i></a>`).join("");
-  const chipsS = STYLE.map(s => `<a class="gx-chip${kind === "style" && s.key === arg ? " on" : ""}" href="#style=${encodeURIComponent(s.key)}">${esc(s.key)}<i>${styleRows(s).length}</i></a>`).join("");
+  const chipsS = (T.styleList || STYLE).map(s => `<a class="gx-chip${kind === "style" && s.key === arg ? " on" : ""}" href="#style=${encodeURIComponent(s.key)}">${esc(s.key)}<i>${styleRows(s).length}</i></a>`).join("");
   return `<section class="gx-list">
-    <div class="gx-lh">${back ? `<a class="gx-back" href="${back}">← 探し方を選ぶ</a>` : ""}<h1>${esc(title)}</h1><p>${esc(sub)}　${rows.length}件</p></div>
+    <div class="gx-lh">${back ? `<a class="gx-back" href="${back}">${T.backLabel || "← 探し方を選ぶ"}</a>` : ""}${T.listHead ? T.listHead(kind, arg, title, sub, rows) : `<h1>${esc(title)}</h1><p>${esc(sub)}　${rows.length}件</p>`}</div>
     ${kind === "all" ? `<label class="gx-search"><input type="search" id="gxQ" placeholder="施設名・駅名で検索"></label>` : ""}
     <div class="gx-chips"><a class="gx-chip${kind === "all" ? " on" : ""}" href="#all">すべて<i>${ROWS.length}</i></a>${chipsA}</div>
     <div class="gx-chips">${chipsS}</div>
@@ -328,14 +336,18 @@ function openStay(code, from){
   $("#gxSheet").innerHTML = `<div class="gx-sh-in" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
     <button type="button" class="gx-close" aria-label="閉じる">×</button>
     <div class="ph" ${bg(r.image, 960)}></div>
-    <div class="bd"><small>${esc(r.areaTags.filter(a => !/大阪市/.test(a)).slice(0, 3).join(" / "))}</small><h2>${esc(r.code)}</h2><p class="nm">${esc(r.name)}</p>
-      <div class="tg">${r.conceptTags.concat(r.typeTags).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    <div class="bd"><small>${esc(r.areaTags.filter(a => !/大阪市/.test(a)).slice(0, 3).join(" / "))}</small><h2 class="fn">${esc(r.name)}</h2>
+      ${amen(r).length ? `<div class="tg">${amen(r).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
       <h3>空室・料金を見る</h3><p class="note">各予約サイトで最新の空室・料金を確認できます</p>${otaButtons(r, "sheet")}
       ${r.venues.length ? `<h3>近くのライブ・イベント会場</h3><p class="note">${esc(r.venues.join("・"))}</p>` : ""}
       ${near.length ? `<h3>近くのほかの施設</h3><div class="gx-row">${near.map(x => card(x, 360)).join("")}</div>` : ""}
     </div></div>`;
   $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
   track("view_property", { property_name: r.name, from: from || "" });
+}
+function openInfo(html){
+  $("#gxSheet").innerHTML = `<div class="gx-sh-in gx-info" role="dialog" aria-modal="true"><button type="button" class="gx-close" aria-label="閉じる">×</button><div class="bd">${html}</div></div>`;
+  $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
 }
 function closeStay(){ $("#gxSheet").classList.remove("on"); document.body.classList.remove("gx-lock"); }
 document.addEventListener("click", (e) => {
@@ -357,7 +369,7 @@ const featured = () => FEAT.length ? ROWS.find(r => FEAT.includes(r.code.toUpper
 
 /* ---------- テーマごとのホーム ---------- */
 const OSHI_URL = CFG.oshiUrl;
-const T = window.GX_THEME({ $, $$, esc, bg, imgW, card, otaButtons, ROWS: () => ROWS, AREAS: () => AREAS, STYLE, styleRows, picks, featured, OSHI_URL, track, openStay });
+const T = window.GX_THEME({ $, $$, esc, bg, imgW, card, otaButtons, amen, openInfo, closeStay, ROWS: () => ROWS, AREAS: () => AREAS, STYLE, styleRows, picks, featured, OSHI_URL, track, openStay });
 
 /* ---------- 起動 ---------- */
 function start(text, src){

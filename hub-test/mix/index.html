@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>【試作】MIX（白）｜Tasone Stay OSAKA</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="グループ旅行・パーティーに。カラオケ・サウナ付きなど、仲間と泊まれる大阪の貸切ステイ。エリアや過ごし方から施設を探して、各予約サイトへ進めます。">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="preconnect" href="https://docs.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789%20-%2F%C2%B7.%2C%26%E2%86%92%E2%86%90">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.6;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.an{font-family:"Anton","Impact","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+.en{font-family:"Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
+.ph{display:block;background:#8a8580 center/cover no-repeat}
+.wrap{max-width:720px;margin:0 auto}
+.gx-loading,.gx-empty{padding:40vh 20px;text-align:center;color:var(--sub);font-size:13px}
+.gx-empty{padding:40px 0}
+/* カード */
+.gx-card{display:block;width:100%}
+.gx-card .ph{aspect-ratio:4/5;border-radius:var(--r)}
+.gx-card .tx{display:block;padding:8px 2px 0}
+.gx-card small{display:block;font-size:10.5px;color:var(--sub);letter-spacing:.06em}
+.gx-card b{display:block;font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:.02em}
+.gx-card em{display:block;font-style:normal;font-size:11px;color:var(--sub)}
+.gx-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.gx-row::-webkit-scrollbar{display:none}
+.gx-row .gx-card{flex:0 0 42%}
+/* 一覧 */
+.gx-list{padding:22px 18px 30px;max-width:720px;margin:0 auto}
+.gx-lh h1{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:48px;line-height:1;letter-spacing:.01em;margin-top:6px}
+.gx-lh p{font-size:12.5px;color:var(--sub);margin:6px 0 14px}
+.gx-back{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.gx-search input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:12px}
+.gx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 8px;padding:0 18px}
+.gx-chips::-webkit-scrollbar{display:none}
+.gx-chip{flex:none;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;white-space:nowrap;background:var(--card)}
+.gx-chip i{font-style:normal;font-size:10.5px;color:var(--sub);margin-left:5px}
+.gx-chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gx-chip.on i{color:inherit;opacity:.7}
+.gx-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:14px}
+@media (min-width:640px){.gx-grid{grid-template-columns:repeat(3,1fr)}}
+/* 施設シート */
+.gx-sheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.gx-sheet.on{display:flex}
+.gx-lock{overflow:hidden}
+.gx-sh-in{position:relative;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--sheet,#fff);color:var(--sheet-fg,#111);border-radius:18px 18px 0 0;animation:gxUp .25s ease}
+@keyframes gxUp{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.gx-sh-in .ph{aspect-ratio:16/10}
+.gx-sh-in .bd{padding:16px 18px 30px}
+.gx-sh-in small{font-size:11px;color:#888;letter-spacing:.04em}
+.gx-sh-in h2{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:40px;line-height:1;margin-top:4px}
+.gx-sh-in .nm{font-size:12px;color:#666;margin-top:4px}
+.gx-sh-in .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gx-sh-in .tg span{font-size:11px;border:1px solid #ddd;border-radius:999px;padding:3px 9px}
+.gx-sh-in h3{font-size:14px;margin:22px 0 2px}
+.gx-sh-in .note{font-size:11.5px;color:#777;margin-bottom:10px}
+.gx-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;font-size:20px;display:grid;place-items:center;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.gx-ota{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-radius:12px;padding:0 16px;margin-bottom:8px;font-weight:700;font-size:14px;background:#111;color:#fff}
+.gx-ota i{font-style:normal}
+.gx-ota.airbnb{background:#FF385C}
+.gx-ota.booking{background:#003B95}
+.gx-ota.trip{background:#287DFA}
+.gx-ota.agoda{background:#5C2D91}
+.gx-prep{font-size:13px;color:#888}
+.gx-sh-in .gx-row{margin:0 -18px}
+.gx-sh-in .gx-card small,.gx-sh-in .gx-card em{color:#888}
+/* 下メニュー */
+.gx-tab{position:fixed;z-index:80;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center}
+.gx-tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;min-height:52px}
+.gx-tab svg{width:22px;height:22px}
+/* 推し活への入口 */
+.gx-oshi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:var(--r)}
+.gx-oshi small{display:block;font-family:"Inter",Arial,sans-serif;font-size:10px;letter-spacing:.2em;font-weight:700;color:#ff8fbf}
+.gx-oshi b{display:block;font-size:14px;margin-top:2px}
+.gx-oshi i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
+.gx-foot{padding:30px 18px 20px;text-align:center;font-size:11px;color:var(--sub)}
+.gx-foot b{display:block;font-family:"Inter",Arial,sans-serif;letter-spacing:.24em;font-size:11px;color:var(--fg);margin-bottom:4px}
+.ph[data-noimg]{background:linear-gradient(150deg,#3a3a3c,#1c1c1e);position:relative}
+.ph[data-noimg]::after{content:"PHOTO COMING SOON";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 9.5px Inter,Arial,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45)}
+.gx-card b.nm{font-family:inherit;font-weight:700;font-size:13px;line-height:1.45;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+.gx-sh-in h2.fn{font-family:inherit;font-weight:800;font-size:21px;line-height:1.4;margin-top:4px}
+
+/* 共通レイアウト（色は m-light / m-dark で切り替え） */
+.m-light{--bg:#ffffff;--fg:#111;--sub:#7d7d7d;--line:#e6e6e6;--card:#fff;--acc:#111;--acc-fg:#fff;--soft:#f4f3f0;--r:12px;--brand:#111}
+.m-dark{--bg:#0c0c0d;--fg:#f2efe9;--sub:#8f8b84;--line:#2c2c2f;--card:#151517;--acc:#E0B46E;--acc-fg:#0c0c0d;--soft:#151517;--r:12px;--brand:#E0B46E;--sheet:#141416;--sheet-fg:#f2efe9}
+.m-dark .gx-sh-in .nm,.m-dark .gx-sh-in .note,.m-dark .m-desc{color:#aaa}
+.m-dark .gx-sh-in .tg span{border-color:#333}
+.m-dark .gx-close{background:#222;color:#fff}
+/* 屋号 */
+.m-brand{display:inline-flex;align-items:baseline;gap:7px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.m-brand b{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.m-brand span{font-family:"Inter",Arial,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.32em;opacity:.9}
+.m-brand.sm,.m-brand.lg{color:var(--brand);text-shadow:none}
+.m-brand.lg b{font-size:30px}
+.m-wm{font-family:"Inter",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;margin-right:2px}
+/* トップ（ストーリー） */
+.m-hero{position:relative;height:90svh;min-height:600px;max-height:860px;color:#fff;overflow:hidden;background:#222}
+.m-top{position:absolute;top:0;left:0;right:0;z-index:6;padding:14px 16px 0}
+.m-prog{display:flex;gap:4px;margin-top:10px}
+.m-prog i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.38);overflow:hidden}
+.m-prog u{display:block;height:100%;width:0;background:#fff}
+.m-slide{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.m-slide.on{opacity:1;pointer-events:auto}
+.m-slide .ph,.m-slide .sh{position:absolute;inset:0}
+.m-slide .sh{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 26%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.78))}
+.m-tap{position:absolute;top:110px;bottom:230px;z-index:4;width:34%}
+.m-tap.l{left:0}.m-tap.r{right:0}
+.m-tx{position:absolute;left:18px;right:18px;bottom:28px;z-index:5}
+.m-tx .jp{display:inline-block;font-size:12.5px;font-weight:800;background:#fff;color:#111;border-radius:4px;padding:5px 9px}
+.m-tx h1{font-size:min(15vw,78px);line-height:.92;margin:12px 0 8px}
+.m-tx .nm{font-size:13px;font-weight:700;opacity:.95}
+.m-tx .lead{font-size:13px;line-height:1.8;opacity:.95}
+.brand .m-tx .jp{background:var(--acc);color:var(--acc-fg)}
+.m-light .brand .m-tx .jp{background:#fff;color:#111}
+.m-btns{display:flex;gap:8px;margin-top:16px}
+.m-btns>*{flex:1;text-align:center;font-size:13.5px;font-weight:800;border-radius:12px;padding:14px 0}
+.m-btns .w{background:#fff;color:#111}
+.m-dark .m-btns .w{background:var(--acc);color:var(--acc-fg)}
+.m-btns .g{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.6);color:#fff}
+/* 見出し */
+.m-sec{max-width:720px;margin:0 auto;padding:34px 16px 0}
+.m-h{margin-bottom:14px}
+.m-h small,.m-sh small,.m-le{display:block;font-size:10px;color:var(--sub);letter-spacing:.24em}
+.m-h h2{font-size:21px;font-weight:800;line-height:1.35}
+/* エリア */
+.m-full{position:relative;display:block;height:180px;margin:0 -16px 2px;overflow:hidden;color:#fff}
+.m-full .ph,.m-full .sh{position:absolute;inset:0}
+.m-full .sh{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 60%,rgba(0,0,0,.05))}
+.m-full .t{position:absolute;left:16px;right:96px;bottom:16px;z-index:2}
+.m-full .t small{font-size:10px;letter-spacing:.3em;opacity:.85}
+.m-full .t b{display:block;font-size:34px;font-weight:900;line-height:1.15;letter-spacing:.02em}
+.m-full .t em{display:block;font-style:normal;font-size:11.5px;opacity:.92;margin-top:4px;line-height:1.5}
+.m-full .n{position:absolute;right:16px;bottom:18px;z-index:2;display:flex;align-items:baseline;gap:3px;font-size:11px}
+.m-full .n b{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:26px;line-height:1}
+.m-full .n i{font-style:normal;width:30px;height:30px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;margin-left:6px;align-self:center}
+.m-small{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.m-small a{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
+.m-small .ph{flex:0 0 52px;height:52px;border-radius:8px}
+.m-small .t{min-width:0}
+.m-small b{display:block;font-size:15px;font-weight:800}
+.m-small small{display:block;font-size:10px;color:var(--sub);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.m-small i{position:absolute;top:6px;right:8px;font-style:normal;font-size:10.5px;color:var(--sub)}
+/* 過ごし方 */
+.m-shelf{margin-bottom:22px}
+.m-sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.m-sh b{display:block;font-size:17px;font-weight:800}
+.m-sh em{font-style:normal;font-size:12px;color:var(--sub)}
+.m-tall{flex:0 0 56%;position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;color:#fff}
+.m-tall .ph,.m-tall .sh{position:absolute;inset:0}
+.m-tall .sh{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82))}
+.m-tall .cap{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px}
+.m-tall .t{position:absolute;left:12px;right:12px;bottom:12px}
+.m-tall b{display:block;font-size:13.5px;line-height:1.45;font-weight:800;margin-bottom:8px}
+.m-tall em{font-style:normal;display:inline-block;background:#fff;color:#111;font-size:11px;font-weight:800;border-radius:999px;padding:6px 11px}
+.m-dark .m-tall em{background:var(--acc);color:var(--acc-fg)}
+/* 特徴 */
+.m-feat{background:#0b0b0c;color:#fff;margin-top:26px;padding:34px 16px}
+.m-dark .m-feat{background:#151517}
+.m-feat .m-h{max-width:720px;margin:0 auto 14px}
+.m-feat .m-h small{color:#888}
+.m-fg{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-fc{border:1px solid #2e2e31;border-radius:12px;padding:14px;min-height:150px;display:flex;flex-direction:column;color:#fff;text-align:left}
+.m-fc small{font-family:Inter,Arial,sans-serif;font-size:11px;color:#777}
+.m-fc b{font-size:28px;line-height:1;margin:auto 0 6px}
+.m-fc span{font-size:12.5px;font-weight:800;line-height:1.45}
+.m-fc i{font-style:normal;font-size:11px;color:#E0B46E;margin-top:8px}
+.m-desc{font-size:14px;line-height:1.9;margin:10px 0 18px;color:#444}
+.m-cta{display:block;text-align:center;background:var(--acc);color:var(--acc-fg);font-weight:800;border-radius:12px;padding:14px}
+.gx-info .bd{padding:26px 20px 30px}
+.gx-info small.en{font-size:10.5px;color:#999}
+/* 推し活への控えめな案内 */
+.m-oshi{display:block;text-align:center;font-size:12px;color:var(--sub);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 4px}
+.m-oshi b{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.m-foot{text-align:center;padding:34px 16px 24px}
+.m-foot p{font-size:11px;color:var(--sub);margin-top:6px}
+.m-pt{max-width:720px;margin:0 auto;padding:20px 16px 0}
+.m-pt .m-brand{margin-bottom:18px}
+.m-pt small{display:block;font-size:10px;color:var(--sub);letter-spacing:.24em}
+.m-pt h1{font-size:28px;font-weight:900;line-height:1.3}
+.m-pt p{font-size:12.5px;color:var(--sub);margin-top:2px}
+.m-lt{font-size:30px;font-weight:900;line-height:1.3;margin-top:4px}
+.gx-lh .gx-back{margin-bottom:12px}
+.gx-chip.on{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+/* 下メニュー（推し活は入れない） */
+.gx-tab{left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);color:var(--sub)}
+.gx-tab a.on{color:var(--fg)}
+.gx-tab a.on svg{color:var(--acc)}
+.m-light .gx-tab a.on svg{color:#111}
+
+</style></head>
+<body class="t-mix-light m-light">
+<main id="gxMain"></main>
+<nav class="gx-tab" aria-label="メニュー"><a href="#" data-k="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>ホーム</a><a href="#areas" data-k="areas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>エリア</a><a href="#styles" data-k="styles"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21l4.5-12 7.5 7.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 4.5c.6 1.6-.4 2.6-1.4 3M19.5 11c-1.6-.6-2.6.4-3 1.4M15 8.5l4-4"/><circle cx="17.5" cy="3" r="1.2"/><circle cx="21" cy="7" r="1.2"/><circle cx="10" cy="3.5" r="1"/></svg>過ごし方</a><a href="#all" data-k="all"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>すべての施設</a></nav>
+<div id="gxSheet" class="gx-sheet"></div>
+<script>window.GX_CONFIG = { theme: "mix-light", sheetId: "1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg", gid: "0", oshiUrl: "../../oshi/" };</script>
+<script>window.GX_THEME = function(h){
+  const { esc, bg, card, amen, openInfo, ROWS, AREAS, STYLE, styleRows, picks, featured, OSHI_URL } = h;
+  const ST = STYLE.slice(0, 3); // カラオケ・サウナ・BBQ（設備のあるものだけ）
+  const areaOf = (r) => AREAS().find(a => a.big && a.rows.includes(r)) || AREAS().find(a => a.rows.includes(r)) || {};
+  const brand = (cls) => `<a class="m-brand ${cls || ""}" href="#"><b>Tasone Stay</b><span>OSAKA</span></a>`;
+  const oshiLink = (w) => `<a class="m-oshi" href="${OSHI_URL}" data-oshi="${w}">ライブ・イベントで大阪へ行くなら <b>推し活ステイ大阪</b> →</a>`;
+  function slides(){
+    const out = [], f = featured(); if(f) out.push({ r: f });
+    out.push({ brand: true });
+    ST.forEach(s => { const r = styleRows(s).find(x => x.image && !out.some(o => o.r === x)); if(r) out.push({ r, s }); });
+    picks().forEach(r => { if(out.length < 6 && !out.some(o => o.r === r)) out.push({ r }); });
+    return out.slice(0, 6);
+  }
+  function slideHtml(o, i){
+    if(o.brand){ const P = picks(); return `<div class="m-slide brand${i ? "" : " on"}"><span class="ph" ${bg((P[3] || P[0] || {}).image, 1200)}></span><span class="sh"></span>
+      <div class="m-tx"><p class="jp">仲間と、まるごと貸切で泊まる</p><h1 class="an">OSAKA<br>NIGHTS</h1><p class="lead">梅田・なんば・心斎橋など大阪市内に${ROWS().length}施設。<br>カラオケやサウナ付きのお部屋も。</p>
+      <div class="m-btns"><a class="w" href="#areas">エリアから探す</a><a class="g" href="#styles">過ごし方から探す</a></div></div></div>`; }
+    const r = o.r, a = areaOf(r), s = o.s || ST.find(x => styleRows(x).includes(r));
+    return `<div class="m-slide${i ? "" : " on"}"><span class="ph" ${bg(r.image, 1200)}></span><span class="sh"></span>
+      <div class="m-tx"><p class="jp">${esc(a.ja || r.station)}エリア${s ? "｜" + esc(s.ja) : ""}</p><h1 class="an">${esc(s ? s.en : "STAY")}<br>IN ${esc(a.en || "OSAKA")}</h1><p class="nm">${esc(r.name)}</p>
+      <div class="m-btns"><button type="button" class="w" data-open="${esc(r.code)}">空室・料金を見る</button><a class="g" href="#all">ほかの施設</a></div></div></div>`;
+  }
+  // エリア：大きなエリアは横長の写真、そのほかは2列のタイル。日本語名を大きく、近くのスポットも
+  const areaList = () => `<div class="m-areas">${AREAS().filter(a => a.big).map(a => `<a class="m-full" href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 960)}></span><span class="sh"></span>
+      <span class="t"><small class="en">${esc(a.en)}</small><b>${esc(a.ja)}</b><em>${a.spots ? "近くの主なスポット：" + esc(a.spots) : esc(a.subs.join("・"))}</em></span><span class="n"><b>${a.rows.length}</b>施設<i>→</i></span></a>`).join("")}</div>
+    <div class="m-small">${AREAS().filter(a => !a.big).map(a => `<a href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 480)}></span><span class="t"><b>${esc(a.ja)}</b><small>${a.spots ? esc(a.spots) : esc(a.en)}</small></span><i>${a.rows.length}</i></a>`).join("")}</div>`;
+  // 過ごし方：設備ごとに縦長カードを横スクロール（施設名は正式名称）
+  const shelves = (n) => ST.map(s => { const rs = styleRows(s).filter(r => r.image); if(!rs.length) return "";
+    return `<section class="m-shelf"><a class="m-sh" href="#style=${encodeURIComponent(s.key)}"><span><small class="en">${s.en}</small><b>${esc(s.ja)}</b></span><em>${styleRows(s).length}施設 →</em></a>
+      <div class="gx-row">${rs.slice(0, n || 8).map(r => `<button type="button" class="m-tall" data-open="${esc(r.code)}"><span class="ph" ${bg(r.image, 480)}></span><span class="sh"></span><span class="cap">${esc(areaOf(r).ja || r.station)}</span><span class="t"><b>${esc(r.name)}</b><em>空室・料金を見る →</em></span></button>`).join("")}</div></section>`; }).join("");
+  const FEATS = [
+    { n: "01", big: "PRIVATE", t: "お部屋ごと貸切", d: "ほかのお客様と顔を合わせない、お部屋まるごとの貸切です。仲間だけで、時間を気にせず過ごせます。", cta: ["すべての施設を見る", "#all"] },
+    { n: "02", big: "KARAOKE", t: "カラオケ・サウナ付きも", d: "カラオケやサウナ、BBQができるお部屋があります。設備から探すと、条件に合うお部屋がすぐに見つかります。", cta: ["過ごし方から探す", "#styles"] },
+    { n: "03", big: "AREA", t: "大阪市内の便利な場所に", d: "梅田・なんば・心斎橋・新大阪など、観光やイベントに出かけやすいエリアにあります。", cta: ["エリアから探す", "#areas"] },
+    { n: "04", big: "BOOK", t: "予約サイトで空室・料金を確認", d: "各施設のページから、Airbnb・Booking.comなどの予約サイトへ進めます。最新の空室・料金は各予約サイトでご確認ください。", cta: ["おすすめの施設を見る", "#all"] }
+  ];
+  const feats = () => `<section class="m-feat"><div class="m-h"><small class="en">ABOUT</small><h2><span class="m-wm">Tasone Stay</span>の特徴</h2></div><div class="m-fg">${FEATS.map((f, i) =>
+    `<button type="button" class="m-fc" data-feat="${i}"><small>${f.n}</small><b class="an">${f.big}</b><span>${esc(f.t)}</span><i>詳しく見る ＋</i></button>`).join("")}</div></section>`;
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-feat]"); if(!b) return; const f = FEATS[+b.dataset.feat];
+    openInfo(`<small class="en">${f.n} ${f.big}</small><h2 class="fn">${esc(f.t)}</h2><p class="m-desc">${esc(f.d)}</p><a class="m-cta" href="${f.cta[1]}">${esc(f.cta[0])} →</a>`);
+    h.track && h.track("feature_open", { feature: f.big }); });
+  return {
+    tabOf: (v) => v.name === "area" ? "areas" : v.name === "style" ? "styles" : v.name,
+    areaBack: "#areas", styleBack: "#styles", backLabel: "← 一覧に戻る", styleList: ST,
+    listHead(kind, arg, title, sub, rows){
+      if(kind === "area"){ const a = AREAS().find(x => x.tag === arg) || {}; return `<small class="en m-le">${esc(a.en || "")}</small><h1 class="m-lt">${esc(a.ja || arg)}</h1><p>${a.spots ? "近くの主なスポット：" + esc(a.spots) + "<br>" : ""}${rows.length}施設</p>`; }
+      if(kind === "style"){ const s = ST.find(x => x.key === arg) || {}; return `<small class="en m-le">${esc(s.en || "")}</small><h1 class="m-lt">${esc(s.ja || arg)}のお部屋</h1><p>${rows.length}施設</p>`; }
+      return `<small class="en m-le">ALL STAYS</small><h1 class="m-lt">すべての施設</h1><p>${rows.length}施設</p>`;
+    },
+    oshi: (w) => oshiLink(w),
+    home(){
+      const S = slides();
+      return `<header class="m-hero"><div class="m-top">${brand()}<div class="m-prog">${S.map(() => `<i><u></u></i>`).join("")}</div></div>
+        ${S.map(slideHtml).join("")}<button type="button" class="m-tap l" aria-label="前へ"></button><button type="button" class="m-tap r" aria-label="次へ"></button></header>
+        <section class="m-sec"><div class="m-h"><small class="en">AREA</small><h2>エリアから探す</h2></div>${areaList()}</section>
+        <section class="m-sec"><div class="m-h"><small class="en">STYLE</small><h2>過ごし方から探す</h2></div>${shelves(6)}</section>
+        ${feats()}
+        <section class="m-sec">${oshiLink("home")}</section>
+        <footer class="m-foot">${brand("lg")}<p>掲載施設のご予約は、各予約サイトの表記条件に従います。</p></footer>`;
+    },
+    find(){ return this.areas(); },
+    areas(){ return `<div class="m-pt">${brand("sm")}<small class="en">AREA</small><h1>エリアから探す</h1><p>行きたい場所から、近くの施設を探せます</p></div><section class="m-sec">${areaList()}</section><section class="m-sec">${oshiLink("areas")}</section>`; },
+    styles(){ return `<div class="m-pt">${brand("sm")}<small class="en">STYLE</small><h1>過ごし方から探す</h1><p>カラオケ・サウナ・BBQなど、お部屋の設備から探せます</p></div>${shelves(12)}<section class="m-sec">${oshiLink("styles")}</section>`; },
+    after(){
+      const sl = [...document.querySelectorAll(".m-slide")], bars = [...document.querySelectorAll(".m-prog u")]; if(!sl.length) return;
+      let i = 0, t0 = performance.now(); const D = 5500;
+      const go = (n) => { sl[i].classList.remove("on"); i = (n + sl.length) % sl.length; sl[i].classList.add("on"); t0 = performance.now(); };
+      cancelAnimationFrame(window.__mt);
+      const tick = (t) => { if(!document.contains(sl[0])) return; const p = Math.min(1, (t - t0) / D);
+        bars.forEach((b, k) => b.style.width = (k < i ? 100 : k === i ? p * 100 : 0) + "%"); if(p >= 1) go(i + 1); window.__mt = requestAnimationFrame(tick); };
+      window.__mt = requestAnimationFrame(tick);
+      document.querySelector(".m-tap.l").onclick = () => go(i - 1);
+      document.querySelector(".m-tap.r").onclick = () => go(i + 1);
+    }
+  };
+};
+</script>
+<script>/* ===== Tasone Stay OSAKA ハブ（通常アカウント向け）共通エンジン ===== */
+(function(){
+"use strict";
+const CFG = window.GX_CONFIG;
+const THEME = CFG.theme;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const track = (name, p) => { if(typeof gtag === "function") gtag("event", name, Object.assign({ layout: THEME }, p || {})); };
+
+/* ---------- データ ---------- */
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/gviz/tq?tqx=out:csv&gid=${CFG.gid}`;
+const CACHE_KEY = "gxHubCsv_v1";
+const OTA = [
+  { key: "direct",  col: "自社予約リンク",     label: "公式サイトで予約",          cls: "direct" },
+  { key: "airbnb",  col: "Airbnbリンク",       label: "Airbnbで空室・料金を見る",   cls: "airbnb" },
+  { key: "booking", col: "Booking.comリンク",  label: "Booking.comで空室・料金を見る", cls: "booking" },
+  { key: "trip",    col: "Trip.comリンク",     label: "Trip.comで空室・料金を見る", cls: "trip" },
+  { key: "agoda",   col: "Agodaリンク",        label: "Agodaで空室・料金を見る",    cls: "agoda" }
+];
+const AREA_EN = { "梅田":"UMEDA", "なんば":"NAMBA", "心斎橋":"SHINSAIBASHI", "新大阪":"SHIN-OSAKA", "鶴橋":"TSURUHASHI", "京橋":"KYOBASHI",
+  "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"USJ", "天満":"TENMA", "中津":"NAKATSU" };
+const AREA_SPOTS = { "なんば": "道頓堀・黒門市場・通天閣", "梅田": "梅田スカイビル・グランフロント大阪・天神橋筋商店街", "心斎橋": "心斎橋筋商店街・アメリカ村・道頓堀",
+  "新大阪": "新大阪駅（新幹線）・淀川河川敷", "鶴橋": "鶴橋商店街・大阪コリアタウン", "京橋": "大阪城公園・大阪城ホール", "USJ": "ユニバーサル・スタジオ・ジャパン",
+  "長居": "ヤンマースタジアム長居・長居公園", "玉造": "大阪城公園", "野田": "福島・中之島", "本町": "靱公園・心斎橋", "桃谷": "大阪コリアタウン" };
+const STYLE = [
+  { key: "カラオケ", en: "KARAOKE", ja: "カラオケ付き", match: /カラオケ/ },
+  { key: "サウナ",   en: "SAUNA",   ja: "サウナ付き",   match: /サウナ/ },
+  { key: "BBQ",      en: "BBQ",     ja: "BBQができる",  match: /BBQ|ＢＢＱ/ },
+  { key: "パーティー", en: "PARTY", ja: "パーティー向け", match: /パーティー/, type: true }
+];
+
+function parseCSV(text){
+  const rows = []; let row = [], cur = "", q = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if(c === '"') q = true;
+    else if(c === ","){ row.push(cur); cur = ""; }
+    else if(c === "\n" || c === "\r"){ if(c === "\r" && text[i+1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  if(cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+const tags = (s) => String(s || "").split(/[,、，\n]/).map(t => t.trim()).filter(Boolean);
+const codeOf = (name) => { const m = String(name || "").trim().match(/([A-Z]{2,}\d+[A-Z]?)\s*$/); return m ? m[1] : String(name || "").trim(); };
+function imgW(u, w){
+  u = String(u || "");
+  if(/bstatic\.com\/.*\/max1024x768\//.test(u) && w <= 720) return u.replace("/max1024x768/", "/max500/");
+  if(!/muscache\.com/.test(u)) return u;
+  // Airbnbの写真は決まった幅（240/320/480/720/960/1200/1440）しか返さないので、その中から選ぶ
+  w = [240, 320, 480, 720, 960, 1200, 1440].find(x => x >= w) || 1440;
+  return /[?&]im_w=\d+/.test(u) ? u.replace(/([?&]im_w=)\d+/, "$1" + w) : u + (u.includes("?") ? "&" : "?") + "im_w=" + w;
+}
+const bg = (u, w) => u ? `style="background-image:url('${esc(imgW(u, w)).replace(/'/g, "%27")}')"` : `data-noimg="1"`;
+
+let ROWS = [], AREAS = [], ready = false;
+function build(text){
+  const t = parseCSV(text);
+  const hi = t.findIndex(r => r.some(c => c.trim() === "施設名"));
+  if(hi < 0) return false;
+  const H = t[hi].map(h => h.trim()), col = (r, n) => { const i = H.indexOf(n); return i < 0 ? "" : String(r[i] || "").trim(); };
+  ROWS = t.slice(hi + 1).filter(r => col(r, "施設名")).map((r, i) => {
+    const o = { name: col(r, "施設名"), areaTags: tags(col(r, "エリア")).map(a => a.replace(/\./g, ",")).flatMap(tags), typeTags: tags(col(r, "タイプ")),
+      conceptTags: tags(col(r, "コンセプト")).map(c => c.replace("ＢＢＱ", "BBQ")), image: col(r, "画像URL"),
+      venues: tags(col(r, "最寄り会場")), score: parseFloat(col(r, "人気スコア")) || 0, order: parseFloat(col(r, "表示順")) || 9999, idx: i };
+    OTA.forEach(x => o[x.key] = col(r, x.col));
+    o.code = codeOf(o.name);
+    o.station = o.areaTags.find(a => !/エリア$|大阪市/.test(a)) || o.areaTags[0] || "";
+    return o;
+  }).sort((a, b) => a.order - b.order || a.idx - b.idx);
+  // エリア：「〜エリア」は大きなエリア、それ以外は最初の地名でまとめる
+  const big = [...new Set(ROWS.flatMap(r => r.areaTags.filter(a => /エリア$/.test(a))))].map(t => ({ tag: t, rows: ROWS.filter(r => r.areaTags.includes(t)), big: true }));
+  const rest = ROWS.filter(r => !r.areaTags.some(a => /エリア$/.test(a)));
+  const small = [...new Set(rest.map(r => r.areaTags[0]).filter(Boolean))].map(t => ({ tag: t, rows: ROWS.filter(r => r.areaTags.includes(t)), big: false }));
+  AREAS = [...big.sort((a, b) => b.rows.length - a.rows.length), ...small.sort((a, b) => b.rows.length - a.rows.length)].map(a => {
+    const ja = a.tag.replace(/\(.*?\)/g, "").replace(/エリア$/, "");
+    const subs = [...new Set(a.rows.map(r => r.station))].filter(s => s && s !== a.tag).slice(0, 3);
+    return Object.assign(a, { ja, en: AREA_EN[ja] || ja, subs, spots: AREA_SPOTS[ja] || "", img: (a.rows.find(r => r.image) || {}).image });
+  });
+  // 写真の重複を減らす
+  const used = new Set();
+  AREAS.forEach(a => { const r = a.rows.find(x => x.image && !used.has(x.image)); if(r){ a.img = r.image; used.add(r.image); } });
+  return true;
+}
+const styleRows = (s) => ROWS.filter(r => s.type ? r.typeTags.some(t => s.match.test(t)) : r.conceptTags.some(t => s.match.test(t)));
+// 表示するタグ：設備（カラオケ・サウナなど）と「パーティー」「グループステイ」。「コンセプト」は出さない
+const amen = (r) => [...new Set(r.conceptTags.concat(r.typeTags))].filter(t => !/^コンセプト$/.test(t));
+const picks = () => [...ROWS].filter(r => r.image).sort((a, b) => (b.score - a.score) || (a.order - b.order));
+
+/* ---------- 部品 ---------- */
+function card(r, w){
+  return `<button type="button" class="gx-card" data-code="${esc(r.code)}"><span class="ph" ${bg(r.image, w || 480)}></span>
+    <span class="tx"><small>${esc(r.station)}</small><b class="nm">${esc(r.name)}</b>${amen(r).length ? `<em>${esc(amen(r).join("・"))}</em>` : ""}</span></button>`;
+}
+function otaButtons(r, where){
+  const list = OTA.filter(o => r[o.key]);
+  if(!list.length) return `<p class="gx-prep">現在ご予約リンクを準備中です</p>`;
+  return list.map(o => `<a class="gx-ota ${o.cls}" href="${esc(r[o.key])}" target="_blank" rel="noopener" data-ota="${o.key}" data-code="${esc(r.code)}" data-where="${where}"><span>${esc(o.label)}</span><i>→</i></a>`).join("");
+}
+
+/* ---------- 画面 ---------- */
+const VIEW = { name: "home", arg: "" };
+function parseHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const [n, a] = h.split("=");
+  VIEW.name = ["find", "areas", "styles", "area", "style", "all"].includes(n) ? n : "home"; VIEW.arg = a || "";
+}
+const main = () => $("#gxMain");
+function render(){
+  parseHash();
+  const tk = T.tabOf ? T.tabOf(VIEW) : (VIEW.name === "area" || VIEW.name === "style" ? "find" : VIEW.name);
+  $$(".gx-tab a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === tk));
+  document.documentElement.dataset.view = VIEW.name;
+  if(!ready){ main().innerHTML = `<div class="gx-loading">読み込み中…</div>`; return; }
+  const v = VIEW.name;
+  main().innerHTML = v === "home" ? T.home() : v === "find" ? T.find() : (v === "areas" && T.areas) ? T.areas() : (v === "styles" && T.styles) ? T.styles() : v === "all" ? listView("all") : listView(v, VIEW.arg);
+  if(v === "home" && T.after) T.after();
+  track("menu_view", { view: v, arg: VIEW.arg });
+}
+function listView(kind, arg){
+  let rows = ROWS, title = "ALL STAYS", sub = "すべての施設", back = "";
+  if(kind === "area"){ const a = AREAS.find(x => x.tag === arg) || {}; rows = a.rows || []; title = a.en || arg; sub = (a.ja || arg) + "の施設"; back = T.areaBack || "#find"; }
+  if(kind === "style"){ const s = STYLE.find(x => x.key === arg) || STYLE[0]; rows = styleRows(s); title = s.en; sub = s.ja + "の施設"; back = T.styleBack || "#find"; }
+  const chipsA = AREAS.map(a => `<a class="gx-chip${kind === "area" && a.tag === arg ? " on" : ""}" href="#area=${encodeURIComponent(a.tag)}">${esc(a.ja)}<i>${a.rows.length}</i></a>`).join("");
+  const chipsS = (T.styleList || STYLE).map(s => `<a class="gx-chip${kind === "style" && s.key === arg ? " on" : ""}" href="#style=${encodeURIComponent(s.key)}">${esc(s.key)}<i>${styleRows(s).length}</i></a>`).join("");
+  return `<section class="gx-list">
+    <div class="gx-lh">${back ? `<a class="gx-back" href="${back}">${T.backLabel || "← 探し方を選ぶ"}</a>` : ""}${T.listHead ? T.listHead(kind, arg, title, sub, rows) : `<h1>${esc(title)}</h1><p>${esc(sub)}　${rows.length}件</p>`}</div>
+    ${kind === "all" ? `<label class="gx-search"><input type="search" id="gxQ" placeholder="施設名・駅名で検索"></label>` : ""}
+    <div class="gx-chips"><a class="gx-chip${kind === "all" ? " on" : ""}" href="#all">すべて<i>${ROWS.length}</i></a>${chipsA}</div>
+    <div class="gx-chips">${chipsS}</div>
+    <div class="gx-grid" id="gxGrid">${rows.map(r => card(r)).join("")}</div>
+    ${T.oshi ? T.oshi("list") : ""}
+  </section>`;
+}
+document.addEventListener("input", (e) => {
+  if(e.target.id !== "gxQ") return;
+  const q = e.target.value.trim();
+  const rows = q ? ROWS.filter(r => (r.name + r.areaTags.join() + r.conceptTags.join() + r.typeTags.join()).includes(q)) : ROWS;
+  $("#gxGrid").innerHTML = rows.map(r => card(r)).join("") || `<p class="gx-empty">見つかりませんでした</p>`;
+});
+
+/* ---------- 施設シート ---------- */
+function openStay(code, from){
+  const r = ROWS.find(x => x.code === code); if(!r) return;
+  const near = ROWS.filter(x => x !== r && x.station && (x.station === r.station || x.areaTags.some(t => /エリア$/.test(t) && r.areaTags.includes(t)))).slice(0, 6);
+  $("#gxSheet").innerHTML = `<div class="gx-sh-in" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
+    <button type="button" class="gx-close" aria-label="閉じる">×</button>
+    <div class="ph" ${bg(r.image, 960)}></div>
+    <div class="bd"><small>${esc(r.areaTags.filter(a => !/大阪市/.test(a)).slice(0, 3).join(" / "))}</small><h2 class="fn">${esc(r.name)}</h2>
+      ${amen(r).length ? `<div class="tg">${amen(r).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      <h3>空室・料金を見る</h3><p class="note">各予約サイトで最新の空室・料金を確認できます</p>${otaButtons(r, "sheet")}
+      ${r.venues.length ? `<h3>近くのライブ・イベント会場</h3><p class="note">${esc(r.venues.join("・"))}</p>` : ""}
+      ${near.length ? `<h3>近くのほかの施設</h3><div class="gx-row">${near.map(x => card(x, 360)).join("")}</div>` : ""}
+    </div></div>`;
+  $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
+  track("view_property", { property_name: r.name, from: from || "" });
+}
+function openInfo(html){
+  $("#gxSheet").innerHTML = `<div class="gx-sh-in gx-info" role="dialog" aria-modal="true"><button type="button" class="gx-close" aria-label="閉じる">×</button><div class="bd">${html}</div></div>`;
+  $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
+}
+function closeStay(){ $("#gxSheet").classList.remove("on"); document.body.classList.remove("gx-lock"); }
+document.addEventListener("click", (e) => {
+  const c = e.target.closest(".gx-card[data-code], [data-open]");
+  if(c){ e.preventDefault(); openStay(c.dataset.code || c.dataset.open, c.closest("section") ? c.closest("section").className : ""); return; }
+  if(e.target.closest(".gx-close") || e.target.id === "gxSheet") closeStay();
+  const o = e.target.closest(".gx-ota"); if(o) track("booking_click", { ota: o.dataset.ota, facility: o.dataset.code, where: o.dataset.where });
+  const k = e.target.closest("[data-oshi]"); if(k) track("oshi_link_click", { from: k.dataset.oshi });
+});
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeStay(); });
+
+/* ---------- 広告から来た人（?f=施設コード / utm_content） ---------- */
+const FEAT = (function(){
+  const q = new URLSearchParams(location.search);
+  const d = (q.get("f") || "").trim().toUpperCase();
+  return d ? [d] : (q.get("utm_content") || "").toUpperCase().split(/[_\-\s,]+/).filter(Boolean);
+})();
+const featured = () => FEAT.length ? ROWS.find(r => FEAT.includes(r.code.toUpperCase())) : null;
+
+/* ---------- テーマごとのホーム ---------- */
+const OSHI_URL = CFG.oshiUrl;
+const T = window.GX_THEME({ $, $$, esc, bg, imgW, card, otaButtons, amen, openInfo, closeStay, ROWS: () => ROWS, AREAS: () => AREAS, STYLE, styleRows, picks, featured, OSHI_URL, track, openStay });
+
+/* ---------- 起動 ---------- */
+function start(text, src){
+  if(!build(text)) return false;
+  ready = true; render();
+  const f = featured(); if(f && src !== "refresh") track("featured_view", { facility: f.code });
+  return true;
+}
+let cached = null; try{ cached = localStorage.getItem(CACHE_KEY); }catch(e){}
+if(cached) start(cached, "cache");
+fetch(CSV_URL).then(r => r.text()).then(t => {
+  if(!/施設名/.test(t)) return;
+  try{ localStorage.setItem(CACHE_KEY, t); }catch(e){}
+  if(t !== cached){ const keep = window.scrollY; start(t, cached ? "refresh" : "net"); if(cached) window.scrollTo(0, keep); }
+}).catch(() => { if(!ready) main().innerHTML = `<div class="gx-loading">読み込めませんでした。時間をおいて再度お試しください。</div>`; });
+window.addEventListener("hashchange", () => { closeStay(); render(); window.scrollTo(0, 0); });
+render();
+})();
+</script>
+</body></html>
