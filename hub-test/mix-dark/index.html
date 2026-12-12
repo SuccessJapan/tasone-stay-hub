@@ -134,22 +134,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .m-full .sh{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 60%,rgba(0,0,0,.05))}
 .m-full .t{position:absolute;left:16px;right:96px;bottom:16px;z-index:2}
 .m-full .t small{font-size:10px;letter-spacing:.3em;opacity:.85}
-.m-full .t b{display:block;font-size:34px;font-weight:900;line-height:1.15;letter-spacing:.02em}
+.m-full .t b{display:block;font-size:clamp(38px,12vw,58px);line-height:.95;letter-spacing:.02em}
+.m-full .t strong{display:block;font-size:16px;font-weight:800;margin-top:4px;letter-spacing:.06em}
 .m-full .t em{display:block;font-style:normal;font-size:11.5px;opacity:.92;margin-top:4px;line-height:1.5}
 .m-full .n{position:absolute;right:16px;bottom:18px;z-index:2;display:flex;align-items:baseline;gap:3px;font-size:11px}
 .m-full .n b{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:26px;line-height:1}
 .m-full .n i{font-style:normal;width:30px;height:30px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;margin-left:6px;align-self:center}
-.m-small{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.m-small a{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
+.m-small{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.m-small a{min-width:0;display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
 .m-small .ph{flex:0 0 52px;height:52px;border-radius:8px}
 .m-small .t{min-width:0}
-.m-small b{display:block;font-size:15px;font-weight:800}
+.m-small b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.m-small u{display:block;text-decoration:none;font-size:9px;letter-spacing:.14em;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-small small{display:block;font-size:10px;color:var(--sub);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .m-small i{position:absolute;top:6px;right:8px;font-style:normal;font-size:10.5px;color:var(--sub)}
 /* 過ごし方 */
 .m-shelf{margin-bottom:22px}
 .m-sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
-.m-sh b{display:block;font-size:17px;font-weight:800}
+.m-sh b{display:block;font-size:34px;line-height:1}
+.m-sh small{display:block;font-size:12px;color:var(--sub);margin-top:4px;letter-spacing:0}
 .m-sh em{font-style:normal;font-size:12px;color:var(--sub)}
 .m-tall{flex:0 0 56%;position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;color:#fff}
 .m-tall .ph,.m-tall .sh{position:absolute;inset:0}
@@ -192,16 +195,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gx-tab a.on{color:var(--fg)}
 .gx-tab a.on svg{color:var(--acc)}
 .m-light .gx-tab a.on svg{color:#111}
+.m-lt.an{font-size:52px;line-height:1;font-weight:400;letter-spacing:.02em}
+.m-lj{font-size:17px;font-weight:800;color:var(--fg)!important;margin:4px 0 2px!important}
+.m-lc{font-size:13px;color:var(--fg)!important;margin:6px 0 2px!important;font-weight:700}
+.m-note{font-size:11.5px!important;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px!important}
+.m-full .t{right:88px}
 
 </style></head>
 <body class="t-mix-dark m-dark">
 <main id="gxMain"></main>
-<nav class="gx-tab" aria-label="メニュー"><a href="#" data-k="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>ホーム</a><a href="#areas" data-k="areas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>エリア</a><a href="#styles" data-k="styles"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21l4.5-12 7.5 7.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 4.5c.6 1.6-.4 2.6-1.4 3M19.5 11c-1.6-.6-2.6.4-3 1.4M15 8.5l4-4"/><circle cx="17.5" cy="3" r="1.2"/><circle cx="21" cy="7" r="1.2"/><circle cx="10" cy="3.5" r="1"/></svg>過ごし方</a><a href="#all" data-k="all"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>すべての施設</a></nav>
+<nav class="gx-tab" aria-label="メニュー"><a href="#" data-k="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>ホーム</a><a href="#areas" data-k="areas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.6-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>エリア</a><a href="#styles" data-k="styles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>過ごし方</a><a href="#all" data-k="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>すべての施設</a></nav>
 <div id="gxSheet" class="gx-sheet"></div>
 <script>window.GX_CONFIG = { theme: "mix-dark", sheetId: "1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg", gid: "0", oshiUrl: "../../oshi/" };</script>
 <script>window.GX_THEME = function(h){
   const { esc, bg, card, amen, openInfo, ROWS, AREAS, STYLE, styleRows, picks, featured, OSHI_URL } = h;
   const ST = STYLE.slice(0, 3); // カラオケ・サウナ・BBQ（設備のあるものだけ）
+  const COPY = { "カラオケ": "追加料金なしでカラオケを楽しめる貸切宿", "サウナ": "サウナでととのう貸切宿", "BBQ": "BBQも楽しめる貸切宿" };
+  const JA = { "カラオケ": "カラオケのあるお部屋", "サウナ": "サウナのあるお部屋", "BBQ": "BBQができるお部屋" };
+  const NOTE = { "カラオケ": "住宅街にある施設もあります。音量は周りに配慮して、ほどほどにお楽しみください。" };
   const areaOf = (r) => AREAS().find(a => a.big && a.rows.includes(r)) || AREAS().find(a => a.rows.includes(r)) || {};
   const brand = (cls) => `<a class="m-brand ${cls || ""}" href="#"><b>Tasone Stay</b><span>OSAKA</span></a>`;
   const oshiLink = (w) => `<a class="m-oshi" href="${OSHI_URL}" data-oshi="${w}">ライブ・イベントで大阪へ行くなら <b>推し活ステイ大阪</b> →</a>`;
@@ -218,22 +229,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
       <div class="m-btns"><a class="w" href="#areas">エリアから探す</a><a class="g" href="#styles">過ごし方から探す</a></div></div></div>`; }
     const r = o.r, a = areaOf(r), s = o.s || ST.find(x => styleRows(x).includes(r));
     return `<div class="m-slide${i ? "" : " on"}"><span class="ph" ${bg(r.image, 1200)}></span><span class="sh"></span>
-      <div class="m-tx"><p class="jp">${esc(a.ja || r.station)}エリア${s ? "｜" + esc(s.ja) : ""}</p><h1 class="an">${esc(s ? s.en : "STAY")}<br>IN ${esc(a.en || "OSAKA")}</h1><p class="nm">${esc(r.name)}</p>
+      <div class="m-tx"><p class="jp">${esc(a.ja || r.station)}エリア${s ? "｜" + esc(JA[s.key]) : ""}</p><h1 class="an">${esc(s ? s.en : "STAY")}<br>IN ${esc(a.en || "OSAKA")}</h1><p class="nm">${esc(r.name)}</p>
       <div class="m-btns"><button type="button" class="w" data-open="${esc(r.code)}">空室・料金を見る</button><a class="g" href="#all">ほかの施設</a></div></div></div>`;
   }
   // エリア：大きなエリアは横長の写真、そのほかは2列のタイル。日本語名を大きく、近くのスポットも
   const areaList = () => `<div class="m-areas">${AREAS().filter(a => a.big).map(a => `<a class="m-full" href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 960)}></span><span class="sh"></span>
-      <span class="t"><small class="en">${esc(a.en)}</small><b>${esc(a.ja)}</b><em>${a.spots ? "近くの主なスポット：" + esc(a.spots) : esc(a.subs.join("・"))}</em></span><span class="n"><b>${a.rows.length}</b>施設<i>→</i></span></a>`).join("")}</div>
-    <div class="m-small">${AREAS().filter(a => !a.big).map(a => `<a href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 480)}></span><span class="t"><b>${esc(a.ja)}</b><small>${a.spots ? esc(a.spots) : esc(a.en)}</small></span><i>${a.rows.length}</i></a>`).join("")}</div>`;
+      <span class="t"><b class="an">${esc(a.en)}</b><strong>${esc(a.ja)}</strong><em>${a.spots ? (/乗り換え/.test(a.spots) ? "" : "近くの主なスポット：") + esc(a.spots) : esc(a.subs.join("・"))}</em></span><span class="n"><b>${a.rows.length}</b>施設<i>→</i></span></a>`).join("")}</div>
+    <div class="m-small">${AREAS().filter(a => !a.big).map(a => `<a href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 480)}></span><span class="t"><b>${esc(a.ja)}</b>${a.en !== a.ja ? `<u class="en">${esc(a.en)}</u>` : ""}<small>${a.spots ? esc(a.spots) : ""}</small></span><i>${a.rows.length}</i></a>`).join("")}</div>`;
   // 過ごし方：設備ごとに縦長カードを横スクロール（施設名は正式名称）
   const shelves = (n) => ST.map(s => { const rs = styleRows(s).filter(r => r.image); if(!rs.length) return "";
-    return `<section class="m-shelf"><a class="m-sh" href="#style=${encodeURIComponent(s.key)}"><span><small class="en">${s.en}</small><b>${esc(s.ja)}</b></span><em>${styleRows(s).length}施設 →</em></a>
+    return `<section class="m-shelf"><a class="m-sh" href="#style=${encodeURIComponent(s.key)}"><span><b class="an">${s.en}</b><small>${esc(COPY[s.key])}</small></span><em>${styleRows(s).length}施設 →</em></a>
       <div class="gx-row">${rs.slice(0, n || 8).map(r => `<button type="button" class="m-tall" data-open="${esc(r.code)}"><span class="ph" ${bg(r.image, 480)}></span><span class="sh"></span><span class="cap">${esc(areaOf(r).ja || r.station)}</span><span class="t"><b>${esc(r.name)}</b><em>空室・料金を見る →</em></span></button>`).join("")}</div></section>`; }).join("");
   const FEATS = [
-    { n: "01", big: "PRIVATE", t: "お部屋ごと貸切", d: "ほかのお客様と顔を合わせない、お部屋まるごとの貸切です。仲間だけで、時間を気にせず過ごせます。", cta: ["すべての施設を見る", "#all"] },
-    { n: "02", big: "KARAOKE", t: "カラオケ・サウナ付きも", d: "カラオケやサウナ、BBQができるお部屋があります。設備から探すと、条件に合うお部屋がすぐに見つかります。", cta: ["過ごし方から探す", "#styles"] },
-    { n: "03", big: "AREA", t: "大阪市内の便利な場所に", d: "梅田・なんば・心斎橋・新大阪など、観光やイベントに出かけやすいエリアにあります。", cta: ["エリアから探す", "#areas"] },
-    { n: "04", big: "BOOK", t: "予約サイトで空室・料金を確認", d: "各施設のページから、Airbnb・Booking.comなどの予約サイトへ進めます。最新の空室・料金は各予約サイトでご確認ください。", cta: ["おすすめの施設を見る", "#all"] }
+    { n: "01", big: "PRIVATE", t: "お部屋まるごと貸切", d: "ほかのお客様と顔を合わせない、お部屋まるごとの貸切です。仲間だけで、ゆったり過ごせます。", cta: ["すべての施設を見る", "#all"] },
+    { n: "02", big: "ENJOY", t: "カラオケ・サウナ・BBQも", d: "カラオケやサウナ、BBQができるお部屋があります。設備から探すと、条件に合うお部屋がすぐに見つかります。", cta: ["過ごし方から探す", "#styles"] },
+    { n: "03", big: "LOCATION", t: "大阪市内の便利な場所に", d: "梅田・なんば・心斎橋・新大阪など、観光やイベントに出かけやすいエリアにあります。", cta: ["エリアから探す", "#areas"] },
+    { n: "04", big: "RESERVATION", t: "予約サイトで空室・料金を確認", d: "各施設のページから、Airbnb・Booking.comなどの予約サイトへ進めます。最新の空室・料金は各予約サイトでご確認ください。", cta: ["おすすめの施設を見る", "#all"] }
   ];
   const feats = () => `<section class="m-feat"><div class="m-h"><small class="en">ABOUT</small><h2><span class="m-wm">Tasone Stay</span>の特徴</h2></div><div class="m-fg">${FEATS.map((f, i) =>
     `<button type="button" class="m-fc" data-feat="${i}"><small>${f.n}</small><b class="an">${f.big}</b><span>${esc(f.t)}</span><i>詳しく見る ＋</i></button>`).join("")}</div></section>`;
@@ -244,8 +255,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     tabOf: (v) => v.name === "area" ? "areas" : v.name === "style" ? "styles" : v.name,
     areaBack: "#areas", styleBack: "#styles", backLabel: "← 一覧に戻る", styleList: ST,
     listHead(kind, arg, title, sub, rows){
-      if(kind === "area"){ const a = AREAS().find(x => x.tag === arg) || {}; return `<small class="en m-le">${esc(a.en || "")}</small><h1 class="m-lt">${esc(a.ja || arg)}</h1><p>${a.spots ? "近くの主なスポット：" + esc(a.spots) + "<br>" : ""}${rows.length}施設</p>`; }
-      if(kind === "style"){ const s = ST.find(x => x.key === arg) || {}; return `<small class="en m-le">${esc(s.en || "")}</small><h1 class="m-lt">${esc(s.ja || arg)}のお部屋</h1><p>${rows.length}施設</p>`; }
+      if(kind === "area"){ const a = AREAS().find(x => x.tag === arg) || {}; return `<h1 class="m-lt an">${esc(a.en || arg)}</h1><p class="m-lj">${esc(a.ja || arg)}</p><p>${a.spots ? (/乗り換え/.test(a.spots) ? "" : "近くの主なスポット：") + esc(a.spots) + "<br>" : ""}${rows.length}施設</p>`; }
+      if(kind === "style"){ const s = ST.find(x => x.key === arg) || {}; return `<h1 class="m-lt an">${esc(s.en || arg)}</h1><p class="m-lc">${esc(COPY[s.key] || "")}</p><p>${rows.length}施設</p>${NOTE[s.key] ? `<p class="m-note">${esc(NOTE[s.key])}</p>` : ""}`; }
       return `<small class="en m-le">ALL STAYS</small><h1 class="m-lt">すべての施設</h1><p>${rows.length}施設</p>`;
     },
     oshi: (w) => oshiLink(w),
@@ -297,9 +308,9 @@ const OTA = [
   { key: "agoda",   col: "Agodaリンク",        label: "Agodaで空室・料金を見る",    cls: "agoda" }
 ];
 const AREA_EN = { "梅田":"UMEDA", "なんば":"NAMBA", "心斎橋":"SHINSAIBASHI", "新大阪":"SHIN-OSAKA", "鶴橋":"TSURUHASHI", "京橋":"KYOBASHI",
-  "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"USJ", "天満":"TENMA", "中津":"NAKATSU" };
+  "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"UNIVERSAL STUDIOS JAPAN", "天満":"TENMA", "中津":"NAKATSU" };
 const AREA_SPOTS = { "なんば": "道頓堀・黒門市場・通天閣", "梅田": "梅田スカイビル・グランフロント大阪・天神橋筋商店街", "心斎橋": "心斎橋筋商店街・アメリカ村・道頓堀",
-  "新大阪": "新大阪駅（新幹線）・淀川河川敷", "鶴橋": "鶴橋商店街・大阪コリアタウン", "京橋": "大阪城公園・大阪城ホール", "USJ": "ユニバーサル・スタジオ・ジャパン",
+  "新大阪": "新幹線の新大阪駅すぐ。梅田へも京都へも乗り換えなし（JR京都線・阪急京都線）", "鶴橋": "鶴橋商店街・大阪コリアタウン", "京橋": "大阪城公園・大阪城ホール", "USJ": "ユニバーサル・スタジオ・ジャパン",
   "長居": "ヤンマースタジアム長居・長居公園", "玉造": "大阪城公園", "野田": "福島・中之島", "本町": "靱公園・心斎橋", "桃谷": "大阪コリアタウン" };
 const STYLE = [
   { key: "カラオケ", en: "KARAOKE", ja: "カラオケ付き", match: /カラオケ/ },
