@@ -1710,6 +1710,42 @@
 /* D案：施設ページは予約サイトのボタンを乗り換え案内より上に */
 .rn-v-d .sheet-ota-note{margin:2px 0 8px;font-size:12px;color:var(--ink-soft);}
 
+/* G案（通常アカウント向けトップ） */
+.rn-v-g .oshi-fab{display:none !important;}
+.rn-v-g .rn-tabbar a[data-k="oshi"] svg{color:var(--pink);opacity:1;}
+.rn-v-g .rn-tabbar a[data-k="oshi"].on svg{color:#fff;}
+.rn-oshi-banner{display:flex;align-items:center;gap:12px;max-width:928px;margin:18px auto 6px;padding:14px 14px 14px 16px;border-radius:18px;text-decoration:none;
+  background:linear-gradient(110deg,#3a1f5c 0%,#5a1f4e 55%,#ff5fa2 160%);border:1px solid rgba(255,95,162,.6);box-shadow:0 0 22px -8px var(--pink);color:#fff;}
+.rn-v-g .rn-oshi-banner{margin-left:16px;margin-right:16px;}
+@media (min-width:960px){.rn-v-g .rn-oshi-banner{margin-left:auto;margin-right:auto;}}
+.rn-oshi-banner .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--pink);display:grid;place-items:center;color:#fff;}
+.rn-oshi-banner .ic svg{width:22px;height:22px;}
+.rn-oshi-banner .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;}
+.rn-oshi-banner small{font-size:11px;color:#f6d6e7;}
+.rn-oshi-banner b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;}
+.rn-oshi-banner em{font-style:normal;font-size:11.5px;color:#e9ddff;}
+.rn-oshi-banner .arr{flex:0 0 30px;height:30px;border-radius:50%;background:#fff;color:#14112a;display:grid;place-items:center;font-weight:900;font-size:18px;}
+.rn-entry[data-entry="oshi"] .bg{background-color:#f3eefc;background-position:center 40%;}
+.rn-entry[data-entry="area"] .ic{background:var(--sky) !important;color:#14112a !important;}
+.rn-area .rn-pagehead{padding:0 0 10px;}
+.rn-area-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:928px;margin:0 auto;}
+.rn-area-tile{position:relative;isolation:isolate;min-height:120px;border:0;border-radius:18px;overflow:hidden;padding:0;cursor:pointer;text-align:left;display:flex;align-items:flex-end;color:#fff;font:inherit;}
+.rn-area-tile:first-child{grid-column:1 / -1;min-height:140px;}
+.rn-area-tile .bg{position:absolute;inset:0;z-index:-2;background:#2a2350 center/cover no-repeat;}
+.rn-area-tile .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,17,42,.05),rgba(20,17,42,.9));}
+.rn-area-tile .tx{display:flex;flex-direction:column;gap:2px;padding:12px 40px 12px 12px;}
+.rn-area-tile b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.rn-area-tile small{font-size:11px;color:#f1ecff;}
+.rn-area-tile .cnt{position:absolute;top:10px;right:10px;background:rgba(20,17,42,.75);border-radius:999px;padding:3px 9px;font-size:11px;}
+.rn-area-tile .arr{position:absolute;right:10px;bottom:12px;width:26px;height:26px;border-radius:50%;background:#fff;color:#14112a;display:grid;place-items:center;font-weight:900;}
+.rn-area-sub{max-width:928px;margin:18px auto 8px;font-size:13px;color:var(--ink-soft);}
+.rn-area-chips{display:flex;flex-wrap:wrap;gap:8px;max-width:928px;margin:0 auto;}
+.rn-area-chips .chip{min-height:40px;}
+.rn-area-chips .chip .n{margin-left:6px;font-size:11px;opacity:.7;}
+.rn-area-note{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:928px;margin:6px auto 10px;padding:10px 12px;border-radius:14px;background:rgba(108,200,240,.12);border:1px solid rgba(108,200,240,.5);font-size:13px;color:var(--ink);}
+.rn-area-note b{color:var(--sky);}
+.rn-area-note button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+
 </style>
 </head>
 <body>
@@ -3259,7 +3295,7 @@ loadData();
     let done = false;
     function fill(){
       if(!allRows.length) return;
-      const cnt = { venue: venueList().length + "会場", all: allRows.length + "件", category: document.querySelectorAll("#categoryShelves .shelf").length + "ジャンル", scene: SCENES.length + "シーン" };
+      const cnt = { venue: venueList().length + "会場", all: allRows.length + "件", category: document.querySelectorAll("#categoryShelves .shelf").length + "ジャンル", scene: SCENES.length + "シーン", area: (window.rnAreaCount || "") };
       box.querySelectorAll("[data-cnt]").forEach(el => el.textContent = cnt[el.dataset.cnt] || "");
       if(done) return; done = true;
       // 入口の背景写真：会場＝地図、やりたいこと＝カラオケ（DOS1）、すべて＝施設写真3枚のコラージュ
@@ -3268,12 +3304,13 @@ loadData();
       const karaoke = dos1 || withImg.find(r => r.conceptTags.some(t => /カラオケ/.test(t)));
       const catImg = karaoke ? karaoke.image : (withImg[1] || {}).image;
       const sceneImg = (withImg.find(r => r.image !== catImg) || {}).image;
-      const bg = { venue: ROUTE_MAP_IMAGE, category: catImg, scene: sceneImg };
+      const areaImg = (withImg.find(r => r.image !== catImg && r.image !== sceneImg && r.areaTags.some(t => /梅田/.test(t))) || {}).image;
+      const bg = { venue: ROUTE_MAP_IMAGE, oshi: ROUTE_MAP_IMAGE, category: catImg, scene: sceneImg, area: areaImg || sceneImg };
       box.querySelectorAll("[data-entry]").forEach(a => {
         const u = bg[a.dataset.entry];
-        if(u) a.querySelector(".bg").style.backgroundImage = cssUrl(a.dataset.entry === "venue" ? u : imgW(u, 720));
+        if(u) a.querySelector(".bg").style.backgroundImage = cssUrl(u === ROUTE_MAP_IMAGE ? u : imgW(u, 720));
       });
-      const used = new Set([catImg, sceneImg]);
+      const used = new Set([catImg, sceneImg, areaImg]);
       const pics = [...withImg].sort((a, b) => (b.score - a.score) || (a.order - b.order))
         .map(r => r.image).filter(u => !used.has(u) && (used.add(u), true)).slice(0, 3);
       const allBg = box.querySelector('[data-entry="all"] .bg');
@@ -3285,6 +3322,124 @@ loadData();
     document.addEventListener("hub:rendered", fill);
     setTimeout(fill, 0);
     return box;
+  }
+
+
+  /* ---------- G案：通常アカウント向けのトップ（D案の構成＋エリアから探す＋推し活ページへの入口） ---------- */
+  if(L.variant === "G"){
+    root.classList.add("rn-v-d", "rn-v-g");
+    nav && nav.classList.add("rn-hidden");
+    const OSHI_URL = L.oshiUrl || "oshi/";
+    ICON.find = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+    ICON.area = ICON.venue;
+    ICON.oshi = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.8-9.2C.5 8.3 2.6 4 6.6 4c2.2 0 3.7 1.3 5.4 3.2C13.7 5.3 15.2 4 17.4 4c4 0 6.1 4.3 4.4 7.8C19.5 16.4 12 21 12 21z"/></svg>';
+    LABEL.find = "施設を探す"; LABEL.oshi = "推し活";
+    const VIEWS = { "#find": "find", "#area": "area", "#category": "category", "#all": "all" };
+    const viewOf = (h) => VIEWS[h] || "home";
+    const tabOf = (v) => (v === "area" || v === "category") ? "find" : v;
+    const hrefOf = (k) => k === "home" ? "#top" : k === "oshi" ? OSHI_URL : "#" + k;
+    const bar = tabbar(["home", "find", "all", "oshi"], hrefOf, tabOf(viewOf(location.hash)));
+    const oshiTrack = (where) => { if(typeof gtag === "function") gtag("event", "oshi_link_click", { from: where }); };
+    bar.querySelector('a[data-k="oshi"]').addEventListener("click", () => oshiTrack("tabbar"));
+
+    // 推し活ページへの入口（大きなバナー）
+    const banner = (where) => {
+      const a = document.createElement("a");
+      a.className = "rn-oshi-banner"; a.href = OSHI_URL; a.dataset.where = where;
+      a.innerHTML = `<span class="ic">${ICON.oshi}</span><span class="tx"><small>ライブ・イベントで大阪へ行くなら</small><b>推し活ステイ大阪はこちら</b><em>会場の近く・推し活向けの宿を探す</em></span><span class="arr">›</span>`;
+      a.addEventListener("click", () => oshiTrack(where));
+      return a;
+    };
+
+    // 施設を探す：写真付きの入口
+    const EG = [
+      { k: "area", wide: true, t: "エリアから探す", s: "梅田・なんば・心斎橋・新大阪など" },
+      { k: "category", t: "やりたいことで探す", s: "カラオケ・サウナ・BBQ" },
+      { k: "oshi", t: "推し活で泊まる", s: "ライブ会場の近くの宿" },
+      { k: "all", wide: true, t: "すべての施設を見る", s: "エリア・タイプで絞り込み" }
+    ];
+    const find = buildEntries(EG, hrefOf, "どこから探す？", "目的に合わせて選んでください");
+    find.id = "find"; find.classList.add("rn-find");
+    find.querySelector('[data-entry="oshi"]').addEventListener("click", () => oshiTrack("find"));
+    const pickG = buildPick(hero);
+    const homeBanner = banner("home");
+    pickG.after(homeBanner);
+    homeBanner.after(find);
+
+    // エリアから探す：エリアごとの写真付きボタン＋そのほかのエリア
+    const area = document.createElement("section");
+    area.id = "area"; area.className = "block rn-area";
+    area.innerHTML = `<div class="rn-pagehead"><a class="crumb" href="#find">‹ 探し方を選ぶ</a></div>
+      <div class="block-head"><span class="block-en">AREA</span><h2 class="block-title"><mark>エリア</mark>から探す</h2><p class="block-lead">行きたい場所の近くの施設が表示されます</p></div>
+      <div class="rn-area-grid" id="rnAreaGrid"></div><h4 class="rn-area-sub">そのほかのエリア</h4><div class="rn-area-chips" id="rnAreaChips"></div>`;
+    find.after(area);
+    function areaName(t){ return t.replace(/\(.*?\)/g, "").replace(/エリア$/, ""); }
+    function buildArea(){
+      if(!allRows.length) return;
+      const big = [...new Set(allRows.flatMap(r => r.areaTags.filter(t => /エリア$/.test(t))))]
+        .map(t => ({ t, rows: allRows.filter(r => r.areaTags.includes(t)) })).sort((a, b) => b.rows.length - a.rows.length);
+      const rest = allRows.filter(r => !r.areaTags.some(t => /エリア$/.test(t)) && r.areaTags[0]);
+      const small = [...new Set(rest.map(r => r.areaTags[0]))]
+        .map(t => ({ t, rows: allRows.filter(r => r.areaTags.includes(t)) })).sort((a, b) => b.rows.length - a.rows.length);
+      window.rnAreaCount = (big.length + small.length) + "エリア";
+      const fc = find.querySelector('[data-cnt="area"]'); if(fc) fc.textContent = window.rnAreaCount;
+      const used = new Set();
+      document.getElementById("rnAreaGrid").innerHTML = big.map(g => {
+        const r = g.rows.find(x => x.image && !used.has(x.image)) || g.rows.find(x => x.image);
+        if(r) used.add(r.image);
+        const st = [...new Set(g.rows.map(x => x.areaTags[0]))].filter(x => !/エリア$/.test(x)).slice(0, 4).join("・");
+        return `<button type="button" class="rn-area-tile" data-area="${escapeHtml(g.t)}"><span class="bg" ${r ? `style="background-image:${escapeHtml(cssUrl(imgW(r.image, 720)))}"` : ""}></span><span class="shade"></span>
+          <span class="tx"><b>${escapeHtml(areaName(g.t))}</b><small>${escapeHtml(st)}</small></span><span class="cnt">${g.rows.length}件</span><span class="arr">›</span></button>`;
+      }).join("");
+      document.getElementById("rnAreaChips").innerHTML = small.map(g =>
+        `<button type="button" class="chip" data-area="${escapeHtml(g.t)}">${escapeHtml(areaName(g.t))}<span class="n">${g.rows.length}</span></button>`).join("");
+    }
+    area.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-area]"); if(!b) return;
+      activeArea = b.dataset.area; activeType = "すべて"; activeConcept = "すべて";
+      if(typeof gtag === "function") gtag("event", "area_select", { area: activeArea, layout: L.variant });
+      buildFilters(); render();
+      location.hash = "#all";
+    });
+    document.addEventListener("hub:rendered", buildArea);
+    setTimeout(buildArea, 0);
+    // すべての施設：エリアで絞り込み中のときは、その旨と解除ボタンを出す
+    const note = document.createElement("div"); note.className = "rn-area-note rn-hidden";
+    const countLine = document.getElementById("countLine"); if(countLine) countLine.before(note);
+    note.addEventListener("click", (e) => { if(e.target.closest("button")){ activeArea = "すべて"; buildFilters(); render(); } });
+    const _render = render;
+    render = function(){ _render.apply(this, arguments);
+      const on = activeArea && activeArea !== "すべて";
+      note.classList.toggle("rn-hidden", !on);
+      if(on) note.innerHTML = `<span><b>${escapeHtml(areaName(activeArea))}</b> の施設を表示中</span><button type="button">すべてのエリアに戻す</button>`;
+      const chip = document.querySelector('#areaFilters .chip.active'); if(on && chip && chip.scrollIntoView) chip.parentNode.scrollLeft = chip.offsetLeft - 16;
+    };
+    // やりたいことの画面にも「探し方を選ぶ」に戻るボタン
+    (function(){ const sec = document.getElementById("category"); if(!sec) return;
+      const h = document.createElement("div"); h.className = "rn-pagehead"; h.innerHTML = '<a class="crumb" href="#find">‹ 探し方を選ぶ</a>';
+      sec.insertBefore(h, sec.firstChild); })();
+    // トップのボタン：「会場から」→「エリアから探す」
+    document.querySelectorAll('#top a[href="#venue"]').forEach(a => { a.textContent = "エリアから探す"; a.setAttribute("href", "#area"); });
+    // すべての施設の見出し下にも推し活ページへの入口
+    const allSec = document.getElementById("all");
+    if(allSec) allSec.appendChild(banner("all"));
+    function apply(scroll){
+      const v = viewOf(location.hash);
+      hero.classList.toggle("rn-hidden", v !== "home");
+      const fe = document.querySelector(".rn-featured"); if(fe) fe.classList.toggle("rn-hidden", v !== "home");
+      pickG.classList.toggle("rn-hidden", v !== "home");
+      homeBanner.classList.toggle("rn-hidden", v !== "home");
+      find.classList.toggle("rn-hidden", v !== "find");
+      area.classList.toggle("rn-hidden", v !== "area");
+      SECTIONS.forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle("rn-hidden", id !== v); });
+      bar.querySelectorAll("a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === tabOf(v)));
+      if(scroll) window.scrollTo(0, 0);
+      fitLeads();
+      track(v);
+    }
+    window.addEventListener("hashchange", () => apply(true));
+    apply(false);
+    return;
   }
 
   /* ---------- D案：A案の速さ＋C案の入口（下メニュー「施設を探す」） ---------- */
