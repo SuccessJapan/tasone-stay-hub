@@ -338,10 +338,12 @@ const OTA = [
   { key: "agoda",   col: "Agodaリンク",        label: "Agodaで空室・料金を見る",    cls: "agoda" }
 ];
 const AREA_EN = { "梅田":"UMEDA", "なんば":"NAMBA", "心斎橋":"SHINSAIBASHI", "新大阪":"SHIN-OSAKA", "鶴橋":"TSURUHASHI", "京橋":"KYOBASHI",
-  "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"UNIVERSAL STUDIOS JAPAN", "天満":"TENMA", "中津":"NAKATSU" };
+  "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"UNIVERSAL STUDIOS JAPAN", "天満":"TENMA", "中津":"NAKATSU",
+  "東京":"TOKYO", "天下茶屋":"TENGACHAYA", "谷町四丁目":"TANIMACHI 4-CHOME" };
 const AREA_SPOTS = { "なんば": "道頓堀・黒門市場・通天閣", "梅田": "梅田スカイビル・グランフロント大阪・天神橋筋商店街", "心斎橋": "心斎橋筋商店街・アメリカ村・道頓堀",
   "新大阪": "新幹線の新大阪駅すぐ。梅田へも京都へも乗り換えなし（JR京都線・阪急京都線）", "鶴橋": "鶴橋商店街・大阪コリアタウン", "京橋": "大阪城公園・大阪城ホール", "USJ": "ユニバーサル・スタジオ・ジャパン",
-  "長居": "ヤンマースタジアム長居・長居公園", "玉造": "大阪城公園", "野田": "福島・中之島", "本町": "靱公園・心斎橋", "桃谷": "大阪コリアタウン" };
+  "長居": "ヤンマースタジアム長居・長居公園", "玉造": "大阪城公園", "野田": "福島・中之島", "本町": "靱公園・心斎橋", "桃谷": "大阪コリアタウン",
+  "東京": "品川駅・品川神社", "天下茶屋": "なんばへ南海線で1本・関西空港へも乗り換えなし", "谷町四丁目": "大阪城公園・大阪歴史博物館" };
 const STYLE = [
   { key: "カラオケ", en: "KARAOKE", ja: "カラオケ付き", match: /カラオケ/ },
   { key: "サウナ",   en: "SAUNA",   ja: "サウナ付き",   match: /サウナ/ },
@@ -519,5 +521,15 @@ fetch(CSV_URL).then(r => r.text()).then(t => {
 window.addEventListener("hashchange", () => { closeStay(); render(); window.scrollTo(0, 0); });
 render();
 })();
+</script>
+<script>/* 流入記録（スプシ「流入ログ」へ。1回の訪問につき1件） */
+(function(){try{var U="https://script.google.com/macros/s/AKfycbytZz9VFy7xr8jiyVRyNxvit7pCv4ukFPplpOV61vPZtWujNakc0hJIRup6-cTf5sXB/exec",P="general",K="hubTrk_"+P;
+if(/^(localhost|127\.)/.test(location.hostname))return;
+var ss=window.sessionStorage,ls=window.localStorage;if(ss.getItem(K))return;ss.setItem(K,"1");
+var q=new URLSearchParams(location.search),vid=ls.getItem("hubVid"),nv="0";
+if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);ls.setItem("hubVid",vid);nv="1";}
+var r="";try{r=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}if(r===location.hostname)r="";
+var p={page:P,src:q.get("utm_source")||"",med:q.get("utm_medium")||"",cmp:q.get("utm_campaign")||"",cnt:q.get("utm_content")||"",f:q.get("f")||"",ref:r,dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"sp":"pc",vid:vid,nv:nv};
+fetch(U+"?"+new URLSearchParams(p).toString(),{mode:"no-cors",keepalive:true}).catch(function(){});}catch(e){}})();
 </script>
 </body></html>

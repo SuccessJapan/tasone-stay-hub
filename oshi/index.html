@@ -3429,5 +3429,15 @@ loadData();
 
 
 </script>
+<script>/* 流入記録（スプシ「流入ログ」へ。1回の訪問につき1件） */
+(function(){try{var U="https://script.google.com/macros/s/AKfycbytZz9VFy7xr8jiyVRyNxvit7pCv4ukFPplpOV61vPZtWujNakc0hJIRup6-cTf5sXB/exec",P="oshi",K="hubTrk_"+P;
+if(/^(localhost|127\.)/.test(location.hostname))return;
+var ss=window.sessionStorage,ls=window.localStorage;if(ss.getItem(K))return;ss.setItem(K,"1");
+var q=new URLSearchParams(location.search),vid=ls.getItem("hubVid"),nv="0";
+if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);ls.setItem("hubVid",vid);nv="1";}
+var r="";try{r=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}if(r===location.hostname)r="";
+var p={page:P,src:q.get("utm_source")||"",med:q.get("utm_medium")||"",cmp:q.get("utm_campaign")||"",cnt:q.get("utm_content")||"",f:q.get("f")||"",ref:r,dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"sp":"pc",vid:vid,nv:nv};
+fetch(U+"?"+new URLSearchParams(p).toString(),{mode:"no-cors",keepalive:true}).catch(function(){});}catch(e){}})();
+</script>
 </body>
 </html>
