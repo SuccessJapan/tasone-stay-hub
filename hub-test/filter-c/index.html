@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>【試作】絞り込みC案｜Tasone Stay OSAKA</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="グループ旅行・パーティーに。カラオケ・サウナ付きなど、仲間と泊まれる大阪の貸切ステイ。エリアや過ごし方から施設を探して、各予約サイトへ進めます。">
+<meta name="theme-color" content="#0c0c0d">
+
+<link rel="preconnect" href="https://docs.google.com">
+<link rel="preconnect" href="https://a0.muscache.com">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="https://docs.google.com/spreadsheets/d/1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg/gviz/tq?tqx=out:csv&amp;gid=0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789%20-%2F%C2%B7.%2C%26%E2%86%92%E2%86%90">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.6;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.an{font-family:"Anton","Impact","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+.en{font-family:"Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
+.ph{display:block;background:#8a8580 center/cover no-repeat}
+.wrap{max-width:720px;margin:0 auto}
+.gx-loading,.gx-empty{padding:40vh 20px;text-align:center;color:var(--sub);font-size:13px}
+.gx-empty{padding:40px 0}
+/* カード */
+.gx-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%;text-align:left}
+.gx-card .ph{aspect-ratio:4/5;border-radius:var(--r)}
+.gx-card .tx{display:block;padding:8px 2px 0}
+.gx-card small{display:block;font-size:10.5px;color:var(--sub);letter-spacing:.06em}
+.gx-card b{display:block;font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:.02em}
+.gx-card em{display:block;font-style:normal;font-size:11px;color:var(--sub)}
+.gx-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.gx-row::-webkit-scrollbar{display:none}
+.gx-row .gx-card{flex:0 0 42%}
+/* 一覧 */
+.gx-list{padding:22px 18px 30px;max-width:720px;margin:0 auto}
+.gx-lh h1{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:48px;line-height:1;letter-spacing:.01em;margin-top:6px}
+.gx-lh p{font-size:12.5px;color:var(--sub);margin:6px 0 14px}
+.gx-back{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.gx-search input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:12px}
+.gx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 8px;padding:0 18px}
+.gx-chips::-webkit-scrollbar{display:none}
+.gx-chip{flex:none;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;white-space:nowrap;background:var(--card)}
+.gx-chip i{font-style:normal;font-size:10.5px;color:var(--sub);margin-left:5px}
+.gx-chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gx-chip.on i{color:inherit;opacity:.7}
+.gx-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:14px;align-items:start}
+@media (min-width:640px){.gx-grid{grid-template-columns:repeat(3,1fr)}}
+/* 施設シート */
+.gx-sheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.gx-sheet.on{display:flex}
+.gx-lock{overflow:hidden}
+.gx-sh-in{position:relative;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--sheet,#fff);color:var(--sheet-fg,#111);border-radius:18px 18px 0 0;animation:gxUp .25s ease}
+@keyframes gxUp{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.gx-sh-in .ph{aspect-ratio:16/10}
+.gx-sh-in .bd{padding:16px 18px 30px}
+.gx-sh-in small{font-size:11px;color:#888;letter-spacing:.04em}
+.gx-sh-in h2{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:40px;line-height:1;margin-top:4px}
+.gx-sh-in .nm{font-size:12px;color:#666;margin-top:4px}
+.gx-sh-in .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gx-sh-in .tg span{font-size:11px;border:1px solid #ddd;border-radius:999px;padding:3px 9px}
+.gx-sh-in h3{font-size:14px;margin:22px 0 2px}
+.gx-sh-in .note{font-size:11.5px;color:#777;margin-bottom:10px}
+.gx-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;font-size:20px;display:grid;place-items:center;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.gx-ota{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-radius:12px;padding:0 16px;margin-bottom:8px;font-weight:700;font-size:14px;background:#111;color:#fff}
+.gx-ota i{font-style:normal}
+.gx-ota.airbnb{background:#FF385C}
+.gx-ota.booking{background:#003B95}
+.gx-ota.trip{background:#287DFA}
+.gx-ota.agoda{background:#5C2D91}
+.gx-prep{font-size:13px;color:#888}
+.gx-sh-in .gx-row{margin:0 -18px}
+.gx-sh-in .gx-card small,.gx-sh-in .gx-card em{color:#888}
+/* 下メニュー */
+.gx-tab{position:fixed;z-index:80;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center}
+.gx-tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;min-height:52px}
+.gx-tab svg{width:22px;height:22px}
+/* 推し活への入口 */
+.gx-oshi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:var(--r)}
+.gx-oshi small{display:block;font-family:"Inter",Arial,sans-serif;font-size:10px;letter-spacing:.2em;font-weight:700;color:#ff8fbf}
+.gx-oshi b{display:block;font-size:14px;margin-top:2px}
+.gx-oshi i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
+.gx-foot{padding:30px 18px 20px;text-align:center;font-size:11px;color:var(--sub)}
+.gx-foot b{display:block;font-family:"Inter",Arial,sans-serif;letter-spacing:.24em;font-size:11px;color:var(--fg);margin-bottom:4px}
+.ph[data-noimg]{background:linear-gradient(150deg,#3a3a3c,#1c1c1e);position:relative}
+.ph[data-noimg]::after{content:"PHOTO COMING SOON";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 9.5px Inter,Arial,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45)}
+.gx-card b.nm{font-family:inherit;font-weight:700;font-size:13px;line-height:1.45;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+.gx-sh-in h2.fn{font-family:inherit;font-weight:800;font-size:21px;line-height:1.4;margin-top:4px}
+
+.gx-cl{flex:none;align-self:center;font-size:11px;color:var(--sub);margin-right:2px}
+
+/* 絞り込み A・C */
+.fx-h{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 8px;font-size:11px;letter-spacing:.14em;color:var(--acc)}
+.fx-h small{letter-spacing:0;color:var(--sub);font-size:10.5px}.fx-h a{letter-spacing:0;font-size:11.5px;color:var(--sub);text-decoration:underline}
+.fx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fx-tile{position:relative;display:block;height:84px;border-radius:12px;overflow:hidden;color:#fff}
+.fx-tile .ph,.fx-tile .sh{position:absolute;inset:0}.fx-tile .sh{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.7))}
+.fx-tile b{position:absolute;left:10px;bottom:22px;font-size:21px;line-height:1;font-weight:400;letter-spacing:.02em;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+.fx-tile .ja{position:absolute;left:10px;bottom:6px;font-size:11px}
+.fx-tile i{position:absolute;right:8px;bottom:7px;font-style:normal;font-size:11px;background:rgba(255,255,255,.2);border-radius:9px;padding:0 7px}
+.fx-tile.on{box-shadow:0 0 0 2px var(--acc) inset;outline:2px solid var(--acc);outline-offset:-2px}
+.fx-wrap{display:flex;flex-wrap:wrap;gap:6px}.fx-cl .fx-more{display:none}
+.fx-mb{font-size:12px;color:var(--acc);padding:6px 4px;background:none;border:0}
+.fx-bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -18px 0;padding:0 18px}.fx-bar::-webkit-scrollbar{display:none}
+.fx-open{flex:none;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;background:none}
+.fx-open i{font-style:normal;margin-left:4px}
+.fx-sheet .bd{padding-bottom:86px}
+.fx-st{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.fx-st a{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 2px 7px;font-size:11px;color:var(--sub)}
+.fx-st a b{display:block;font-size:15px;font-weight:400;color:var(--fg);letter-spacing:.04em}
+.fx-st a.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.fx-st a.on b{color:var(--acc)}
+.fx-go{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--sheet,var(--bg)) 30%)}
+.fx-clear{flex:0 0 88px;text-align:center;border:1px solid var(--line);border-radius:12px;background:none;color:var(--fg);font-size:13px}
+.fx-apply{flex:1;border:0;border-radius:12px;background:var(--acc);color:var(--acc-fg);font-weight:700;font-size:15px;padding:13px}
+.fx-apply[disabled]{opacity:.45}
+
+/* 共通レイアウト（色は m-light / m-dark で切り替え） */
+.m-light{--bg:#ffffff;--fg:#111;--sub:#7d7d7d;--line:#e6e6e6;--card:#fff;--acc:#111;--acc-fg:#fff;--soft:#f4f3f0;--r:12px;--brand:#111}
+.m-dark{--bg:#0c0c0d;--fg:#f2efe9;--sub:#8f8b84;--line:#2c2c2f;--card:#151517;--acc:#E0B46E;--acc-fg:#0c0c0d;--soft:#151517;--r:12px;--brand:#E0B46E;--sheet:#141416;--sheet-fg:#f2efe9}
+.m-dark .gx-sh-in .nm,.m-dark .gx-sh-in .note,.m-dark .m-desc{color:#aaa}
+.m-dark .gx-sh-in .tg span{border-color:#333}
+.m-dark .gx-close{background:#222;color:#fff}
+/* 屋号 */
+.m-brand{display:inline-flex;align-items:baseline;gap:7px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.m-brand b{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.m-brand span{font-family:"Inter",Arial,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.32em;opacity:.9}
+.m-brand.sm,.m-brand.lg{color:var(--brand);text-shadow:none}
+.m-brand.lg b{font-size:30px}
+.m-wm{font-family:"Inter",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;margin-right:2px}
+/* トップ（ストーリー） */
+.m-hero{position:relative;height:90svh;min-height:600px;max-height:860px;color:#fff;overflow:hidden;background:#222}
+.m-top{position:absolute;top:0;left:0;right:0;z-index:6;padding:14px 16px 0}
+.m-prog{display:flex;gap:4px;margin-top:10px}
+.m-prog i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.38);overflow:hidden}
+.m-prog u{display:block;height:100%;width:0;background:#fff}
+.m-slide{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.m-slide.on{opacity:1;pointer-events:auto}
+.m-slide .ph,.m-slide .sh{position:absolute;inset:0}
+.m-slide .sh{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 26%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.78))}
+.m-tap{position:absolute;top:110px;bottom:230px;z-index:4;width:34%}
+.m-tap.l{left:0}.m-tap.r{right:0}
+.m-tx{position:absolute;left:18px;right:18px;bottom:28px;z-index:5}
+.m-tx .jp{display:inline-block;font-size:12.5px;font-weight:800;background:#fff;color:#111;border-radius:4px;padding:5px 9px}
+.m-tx h1{font-size:min(15vw,78px);line-height:.92;margin:12px 0 8px}
+.m-tx .nm{font-size:13px;font-weight:700;opacity:.95}
+.m-tx .lead{font-size:13px;line-height:1.8;opacity:.95}
+.brand .m-tx .jp{background:var(--acc);color:var(--acc-fg)}
+.m-light .brand .m-tx .jp{background:#fff;color:#111}
+.m-btns{display:flex;gap:8px;margin-top:16px}
+.m-btns>*{flex:1;text-align:center;font-size:13.5px;font-weight:800;border-radius:12px;padding:14px 0}
+.m-btns .w{background:#fff;color:#111}
+.m-dark .m-btns .w{background:var(--acc);color:var(--acc-fg)}
+.m-btns .g{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.6);color:#fff}
+/* 見出し */
+.m-sec{max-width:720px;margin:0 auto;padding:34px 16px 0}
+.m-h{margin-bottom:14px}
+.m-h small,.m-sh small,.m-le{display:block;font-size:10px;color:var(--sub);letter-spacing:.24em}
+.m-h h2{font-size:21px;font-weight:800;line-height:1.35}
+/* エリア */
+.m-full{position:relative;display:block;height:180px;margin:0 -16px 2px;overflow:hidden;color:#fff}
+.m-full .ph,.m-full .sh{position:absolute;inset:0}
+.m-full .sh{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 60%,rgba(0,0,0,.05))}
+.m-full .t{position:absolute;left:16px;right:96px;bottom:16px;z-index:2}
+.m-full .t small{font-size:10px;letter-spacing:.3em;opacity:.85}
+.m-full .t b{display:block;font-size:clamp(38px,12vw,58px);line-height:.95;letter-spacing:.02em}
+.m-full .t strong{display:block;font-size:16px;font-weight:800;margin-top:4px;letter-spacing:.06em}
+.m-full .t em{display:block;font-style:normal;font-size:11.5px;opacity:.92;margin-top:4px;line-height:1.5}
+.m-full .n{position:absolute;right:16px;bottom:18px;z-index:2;display:flex;align-items:baseline;gap:3px;font-size:11px}
+.m-full .n b{font-family:"Anton","Impact",sans-serif;font-weight:400;font-size:26px;line-height:1}
+.m-full .n i{font-style:normal;width:30px;height:30px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;margin-left:6px;align-self:center}
+.m-small{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.m-small a{min-width:0;display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
+.m-small .ph{flex:0 0 52px;height:52px;border-radius:8px}
+.m-small .t{min-width:0}
+.m-small b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.m-small u{display:block;text-decoration:none;font-size:9px;letter-spacing:.14em;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-small small{display:block;font-size:10px;color:var(--sub);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.m-small i{position:absolute;top:6px;right:8px;font-style:normal;font-size:10.5px;color:var(--sub)}
+/* 過ごし方 */
+.m-shelf{margin-bottom:22px}
+.m-sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.m-sh b{display:block;font-size:34px;line-height:1}
+.m-sh small{display:block;font-size:12px;color:var(--sub);margin-top:4px;letter-spacing:0}
+.m-sh em{font-style:normal;font-size:12px;color:var(--sub)}
+.m-tall{flex:0 0 56%;position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;color:#fff}
+.m-tall .ph,.m-tall .sh{position:absolute;inset:0}
+.m-tall .sh{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82))}
+.m-tall .cap{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px}
+.m-tall .t{position:absolute;left:12px;right:12px;bottom:12px}
+.m-tall b{display:block;font-size:13.5px;line-height:1.45;font-weight:800;margin-bottom:8px}
+.m-tall em{font-style:normal;display:inline-block;background:#fff;color:#111;font-size:11px;font-weight:800;border-radius:999px;padding:6px 11px}
+.m-dark .m-tall em{background:var(--acc);color:var(--acc-fg)}
+/* 特徴 */
+.m-feat{background:#0b0b0c;color:#fff;margin-top:26px;padding:34px 16px}
+.m-dark .m-feat{background:#151517}
+.m-feat .m-h{max-width:720px;margin:0 auto 14px}
+.m-feat .m-h small{color:#888}
+.m-fg{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-fc{border:1px solid #2e2e31;border-radius:12px;padding:14px;min-height:150px;display:flex;flex-direction:column;color:#fff;text-align:left}
+.m-fc small{font-family:Inter,Arial,sans-serif;font-size:11px;color:#777}
+.m-fc b{font-size:28px;line-height:1;margin:auto 0 6px}
+.m-fc span{font-size:12.5px;font-weight:800;line-height:1.45}
+.m-fc i{font-style:normal;font-size:11px;color:#E0B46E;margin-top:8px}
+.m-desc{font-size:14px;line-height:1.9;margin:10px 0 18px;color:#444}
+.m-cta{display:block;text-align:center;background:var(--acc);color:var(--acc-fg);font-weight:800;border-radius:12px;padding:14px}
+.gx-info .bd{padding:26px 20px 30px}
+.gx-info small.en{font-size:10.5px;color:#999}
+/* 推し活への控えめな案内 */
+.m-oshi{display:block;text-align:center;font-size:12px;color:var(--sub);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 4px}
+.m-oshi b{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.m-foot{text-align:center;padding:34px 16px 24px}
+.m-foot p{font-size:11px;color:var(--sub);margin-top:6px}
+.m-pt{max-width:720px;margin:0 auto;padding:20px 16px 0}
+.m-pt .m-brand{margin-bottom:18px}
+.m-pt small{display:block;font-size:10px;color:var(--sub);letter-spacing:.24em}
+.m-pt h1{font-size:28px;font-weight:900;line-height:1.3}
+.m-pt p{font-size:12.5px;color:var(--sub);margin-top:2px}
+.m-lt{font-size:30px;font-weight:900;line-height:1.3;margin-top:4px}
+.gx-lh .gx-back{margin-bottom:12px}
+.gx-chip.on{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+/* 下メニュー（推し活は入れない） */
+.gx-tab{left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);color:var(--sub)}
+.gx-tab a.on{color:var(--fg)}
+.gx-tab a.on svg{color:var(--acc)}
+.m-light .gx-tab a.on svg{color:#111}
+.m-lt.an{font-size:52px;line-height:1;font-weight:400;letter-spacing:.02em}
+.m-lj{font-size:17px;font-weight:800;color:var(--fg)!important;margin:4px 0 2px!important}
+.m-lc{font-size:13px;color:var(--fg)!important;margin:6px 0 2px!important;font-weight:700}
+.m-note{font-size:11.5px!important;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px!important}
+.m-full .t{right:88px}
+/* ===== 白×ゴールド（ロゴの配色） ===== */
+.m-gold{--fg:#1F2160;--acc:#D18E12;--acc-fg:#fff;--brand:#1F2160;--gold2:#EABF60}
+.m-gold .m-brand{align-items:center}
+.m-gold .m-brand::before{content:"";flex:none;width:22px;height:22px;padding:4px;box-sizing:content-box;border-radius:50%;background:#fff url(data:image/png;base64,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) center/22px no-repeat;margin-right:3px}
+.m-gold .m-brand span{color:var(--gold2);opacity:1}
+.m-gold .m-brand.sm span,.m-gold .m-brand.lg span{color:var(--acc)}
+.m-gold .m-tx .jp,.m-gold.m-light .brand .m-tx .jp{background:#fff;color:#1F2160}
+.m-gold .m-btns .w{background:var(--acc);color:#fff}
+.m-gold .m-prog u{background:var(--gold2)}
+.m-gold .m-h small,.m-gold .m-pt small{color:var(--acc)}
+.m-gold .m-full .n b{color:var(--gold2)}
+.m-gold .m-full .n i{border-color:var(--gold2);color:var(--gold2)}
+.m-gold .m-tall em{background:var(--acc);color:#fff}
+.m-gold .m-feat{background:#1F2160}
+.m-gold .m-fc{border-color:rgba(234,191,96,.35)}
+.m-gold .m-fc i{color:var(--gold2)}
+.m-gold .gx-chip.on{background:#1F2160;color:#fff;border-color:#1F2160}
+.m-gold .gx-tab a.on{color:#1F2160}
+.m-gold.m-light .gx-tab a.on svg{color:var(--acc)}
+.m-gold .m-oshi b{color:#1F2160}
+
+</style></head>
+<body class="t-mix-dark m-dark">
+<main id="gxMain"></main>
+<nav class="gx-tab" aria-label="メニュー"><a href="#" data-k="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>ホーム</a><a href="#areas" data-k="areas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.6-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>エリア</a><a href="#styles" data-k="styles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>過ごし方</a><a href="#all" data-k="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>すべての施設</a></nav>
+<div id="gxSheet" class="gx-sheet"></div>
+<script>window.GX_CONFIG = { theme: "mix-dark", sheetId: "1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg", gid: "0", oshiUrl: "../../oshi/", filter: "c" };</script>
+<script>window.GX_THEME = function(h){
+  const { esc, bg, card, amen, openInfo, ROWS, AREAS, STYLE, styleRows, picks, featured, OSHI_URL } = h;
+  const ST = STYLE.filter(s => !s.type); // 設備（カラオケ・サウナ・BBQ・キッズ・ダーツ・ビリヤード）。施設がないものは自動で出ない
+  const COPY = { "カラオケ": "追加料金なしでカラオケを楽しめる貸切宿", "サウナ": "サウナでととのう貸切宿", "BBQ": "BBQも楽しめる貸切宿", "キッズ": "キッズスペースで子どもも楽しめる貸切宿", "ダーツ": "ダーツも楽しめる貸切宿", "ビリヤード": "ビリヤードも楽しめる貸切宿" };
+  const JA = { "カラオケ": "カラオケのあるお部屋", "サウナ": "サウナのあるお部屋", "BBQ": "BBQができるお部屋", "キッズ": "キッズスペースのあるお部屋", "ダーツ": "ダーツのあるお部屋", "ビリヤード": "ビリヤードのあるお部屋" };
+  const NOTE = { "カラオケ": "住宅街にある施設もあります。音量は周りに配慮して、ほどほどにお楽しみください。" };
+  const areaOf = (r) => AREAS().find(a => a.big && a.rows.includes(r)) || AREAS().find(a => a.rows.includes(r)) || {};
+  const brand = (cls) => `<a class="m-brand ${cls || ""}" href="#"><b>Tasone Stay</b><span>OSAKA</span></a>`;
+  const oshiLink = (w) => `<a class="m-oshi" href="${OSHI_URL}" data-oshi="${w}">ライブ・イベントで大阪へ行くなら <b>推し活ステイ大阪</b> →</a>`;
+  function slides(){
+    const out = [], f = featured(); if(f) out.push({ r: f });
+    out.push({ brand: true });
+    ST.forEach(s => { const r = styleRows(s).find(x => x.image && !out.some(o => o.r === x)); if(r) out.push({ r, s }); });
+    picks().forEach(r => { if(out.length < 6 && !out.some(o => o.r === r)) out.push({ r }); });
+    return out.slice(0, 6);
+  }
+  function slideHtml(o, i){
+    if(o.brand){ const P = picks(); return `<div class="m-slide brand${i ? "" : " on"}"><span class="ph" ${bg((P[3] || P[0] || {}).image, 1200, !i)}></span><span class="sh"></span>
+      <div class="m-tx"><p class="jp">仲間と、まるごと貸切で泊まる</p><h1 class="an">OSAKA<br>NIGHTS</h1><p class="lead">梅田・なんば・心斎橋など大阪市内に${ROWS().length}施設。<br>カラオケやサウナ付きのお部屋も。</p>
+      <div class="m-btns"><a class="w" href="#areas">エリアから探す</a><a class="g" href="#styles">過ごし方から探す</a></div></div></div>`; }
+    const r = o.r, a = areaOf(r), s = o.s || ST.find(x => styleRows(x).includes(r));
+    return `<div class="m-slide${i ? "" : " on"}"><span class="ph" ${bg(r.image, 1200, !i)}></span><span class="sh"></span>
+      <div class="m-tx"><p class="jp">${esc(a.ja || r.station)}エリア${s ? "｜" + esc(JA[s.key]) : ""}</p><h1 class="an">${esc(s ? s.en : "STAY")}<br>IN ${esc(a.en || "OSAKA")}</h1><p class="nm">${esc(r.name)}</p>
+      <div class="m-btns"><button type="button" class="w" data-open="${esc(r.code)}">空室・料金を見る</button><a class="g" href="#all">ほかの施設</a></div></div></div>`;
+  }
+  // エリア：大きなエリアは横長の写真、そのほかは2列のタイル。日本語名を大きく、近くのスポットも
+  const areaList = () => `<div class="m-areas">${AREAS().filter(a => a.big).map(a => `<a class="m-full" href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 720)}></span><span class="sh"></span>
+      <span class="t"><b class="an">${esc(a.en)}</b><strong>${esc(a.ja)}</strong><em>${a.spots ? (/乗り換え/.test(a.spots) ? "" : "近くの主なスポット：") + esc(a.spots) : esc(a.subs.join("・"))}</em></span><span class="n"><b>${a.rows.length}</b>施設<i>→</i></span></a>`).join("")}</div>
+    <div class="m-small">${AREAS().filter(a => !a.big).map(a => `<a href="#area=${encodeURIComponent(a.tag)}"><span class="ph" ${bg(a.img, 240)}></span><span class="t"><b>${esc(a.ja)}</b>${a.en !== a.ja ? `<u class="en">${esc(a.en)}</u>` : ""}<small>${a.spots ? esc(a.spots) : ""}</small></span><i>${a.rows.length}</i></a>`).join("")}</div>`;
+  // 過ごし方：設備ごとに縦長カードを横スクロール（施設名は正式名称）
+  const shelves = (n) => ST.map(s => { const rs = [...styleRows(s)].sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0)); if(!rs.length) return "";
+    return `<section class="m-shelf"><a class="m-sh" href="#style=${encodeURIComponent(s.key)}"><span><b class="an">${s.en}</b><small>${esc(COPY[s.key])}</small></span><em>${styleRows(s).length}施設 →</em></a>
+      <div class="gx-row">${rs.slice(0, n || 8).map(r => `<button type="button" class="m-tall" data-open="${esc(r.code)}"><span class="ph" ${bg(r.image, 480)}></span><span class="sh"></span><span class="cap">${esc(areaOf(r).ja || r.station)}</span><span class="t"><b>${esc(r.name)}</b><em>空室・料金を見る →</em></span></button>`).join("")}</div></section>`; }).join("");
+  const FEATS = [
+    { n: "01", big: "PRIVATE", t: "お部屋まるごと貸切", d: "ほかのお客様と顔を合わせない、お部屋まるごとの貸切です。仲間だけで、ゆったり過ごせます。", cta: ["すべての施設を見る", "#all"] },
+    { n: "02", big: "ENJOY", t: "カラオケ・サウナ・BBQも", d: "カラオケやサウナ、BBQができるお部屋があります。設備から探すと、条件に合うお部屋がすぐに見つかります。", cta: ["過ごし方から探す", "#styles"] },
+    { n: "03", big: "LOCATION", t: "大阪市内の便利な場所に", d: "梅田・なんば・心斎橋・新大阪など、観光やイベントに出かけやすいエリアにあります。", cta: ["エリアから探す", "#areas"] },
+    { n: "04", big: "RESERVATION", t: "予約サイトで空室・料金を確認", d: "各施設のページから、Airbnb・Booking.comなどの予約サイトへ進めます。最新の空室・料金は各予約サイトでご確認ください。", cta: ["おすすめの施設を見る", "#all"] }
+  ];
+  const feats = () => `<section class="m-feat"><div class="m-h"><small class="en">ABOUT</small><h2><span class="m-wm">Tasone Stay</span>の特徴</h2></div><div class="m-fg">${FEATS.map((f, i) =>
+    `<button type="button" class="m-fc" data-feat="${i}"><small>${f.n}</small><b class="an">${f.big}</b><span>${esc(f.t)}</span><i>詳しく見る ＋</i></button>`).join("")}</div></section>`;
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-feat]"); if(!b) return; const f = FEATS[+b.dataset.feat];
+    openInfo(`<small class="en">${f.n} ${f.big}</small><h2 class="fn">${esc(f.t)}</h2><p class="m-desc">${esc(f.d)}</p><a class="m-cta" href="${f.cta[1]}">${esc(f.cta[0])} →</a>`);
+    h.track && h.track("feature_open", { feature: f.big }); });
+  return {
+    tabOf: (v) => v.name === "area" ? "areas" : v.name === "style" ? "styles" : (v.name === "spot" || v.name === "f") ? "all" : v.name,
+    areaBack: "#areas", styleBack: "#styles", backLabel: "← 一覧に戻る", styleList: ST,
+    listHead(kind, arg, title, sub, rows){
+      if(kind === "area"){ const a = AREAS().find(x => x.tag === arg) || {}; return `<h1 class="m-lt an">${esc(a.en || arg)}</h1><p class="m-lj">${esc(a.ja || arg)}</p><p>${a.spots ? (/乗り換え/.test(a.spots) ? "" : "近くの主なスポット：") + esc(a.spots) + "<br>" : ""}${rows.length}施設</p>`; }
+      if(kind === "f"){ return `<h1 class="m-lt an">ALL STAYS</h1><p class="m-lj">絞り込み中</p><p>${rows.length}施設</p>`; }
+      if(kind === "spot"){ return `<h1 class="m-lt">${esc(arg)}</h1><p class="m-lj">の近くの施設</p><p>${rows.length}施設</p>`; }
+      if(kind === "style"){ const s = ST.find(x => x.key === arg) || {}; return `<h1 class="m-lt an">${esc(s.en || arg)}</h1><p class="m-lc">${esc(COPY[s.key] || "")}</p><p>${rows.length}施設</p>${NOTE[s.key] ? `<p class="m-note">${esc(NOTE[s.key])}</p>` : ""}`; }
+      return `<h1 class="m-lt an">ALL STAYS</h1><p class="m-lj">すべての施設</p><p>${rows.length}施設</p>`;
+    },
+    oshi: (w) => oshiLink(w),
+    home(){
+      const S = slides();
+      return `<header class="m-hero"><div class="m-top">${brand()}<div class="m-prog">${S.map(() => `<i><u></u></i>`).join("")}</div></div>
+        ${S.map(slideHtml).join("")}<button type="button" class="m-tap l" aria-label="前へ"></button><button type="button" class="m-tap r" aria-label="次へ"></button></header>
+        <section class="m-sec"><div class="m-h"><small class="en">AREA</small><h2>エリアから探す</h2></div>${areaList()}</section>
+        <section class="m-sec"><div class="m-h"><small class="en">STYLE</small><h2>過ごし方から探す</h2></div>${shelves(6)}</section>
+        ${feats()}
+        <section class="m-sec">${oshiLink("home")}</section>
+        <footer class="m-foot">${brand("lg")}<p>掲載施設のご予約は、各予約サイトの表記条件に従います。</p></footer>`;
+    },
+    find(){ return this.areas(); },
+    areas(){ return `<div class="m-pt">${brand("sm")}<small class="en">AREA</small><h1>エリアから探す</h1><p>行きたい場所から、近くの施設を探せます</p></div><section class="m-sec">${areaList()}</section><section class="m-sec">${oshiLink("areas")}</section>`; },
+    styles(){ return `<div class="m-pt">${brand("sm")}<small class="en">STYLE</small><h1>過ごし方から探す</h1><p>カラオケ・サウナ・キッズスペースなど、お部屋の設備から探せます</p></div>${shelves(12)}<section class="m-sec">${oshiLink("styles")}</section>`; },
+    after(){
+      const sl = [...document.querySelectorAll(".m-slide")], bars = [...document.querySelectorAll(".m-prog u")]; if(!sl.length) return;
+      let i = 0, t0 = performance.now(); const D = 5500;
+      const pre = (k) => { const p = sl[(k + sl.length) % sl.length].querySelector("[data-bg]"); if(p){ p.style.backgroundImage = `url('${p.dataset.bg}')`; p.removeAttribute("data-bg"); } };
+      setTimeout(() => pre(1), 1500); // 2枚目は少し後に先読み
+      const go = (n) => { sl[i].classList.remove("on"); i = (n + sl.length) % sl.length; pre(i); sl[i].classList.add("on"); pre(i + 1); t0 = performance.now(); };
+      cancelAnimationFrame(window.__mt);
+      const tick = (t) => { if(!document.contains(sl[0])) return; const p = Math.min(1, (t - t0) / D);
+        bars.forEach((b, k) => b.style.width = (k < i ? 100 : k === i ? p * 100 : 0) + "%"); if(p >= 1) go(i + 1); window.__mt = requestAnimationFrame(tick); };
+      window.__mt = requestAnimationFrame(tick);
+      document.querySelector(".m-tap.l").onclick = () => go(i - 1);
+      document.querySelector(".m-tap.r").onclick = () => go(i + 1);
+    }
+  };
+};
+</script>
+<script>/* ===== Tasone Stay OSAKA ハブ（通常アカウント向け）共通エンジン ===== */
+(function(){
+"use strict";
+const CFG = window.GX_CONFIG;
+const THEME = CFG.theme;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const track = (name, p) => { if(typeof gtag === "function") gtag("event", name, Object.assign({ layout: THEME }, p || {})); };
+
+/* ---------- データ ---------- */
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/gviz/tq?tqx=out:csv&gid=${CFG.gid}`;
+const CACHE_KEY = "gxHubCsv_v1";
+const OTA = [
+  { key: "direct",  col: "自社予約リンク",     label: "公式サイトで予約",          cls: "direct" },
+  { key: "airbnb",  col: "Airbnbリンク",       label: "Airbnbで空室・料金を見る",   cls: "airbnb" },
+  { key: "booking", col: "Booking.comリンク",  label: "Booking.comで空室・料金を見る", cls: "booking" },
+  { key: "trip",    col: "Trip.comリンク",     label: "Trip.comで空室・料金を見る", cls: "trip" },
+  { key: "agoda",   col: "Agodaリンク",        label: "Agodaで空室・料金を見る",    cls: "agoda" }
+];
+const AREA_EN = { "梅田":"UMEDA", "なんば":"NAMBA", "心斎橋":"SHINSAIBASHI", "新大阪":"SHIN-OSAKA", "鶴橋":"TSURUHASHI", "京橋":"KYOBASHI",
+  "玉造":"TAMATSUKURI", "野田":"NODA", "本町":"HOMMACHI", "桃谷":"MOMODANI", "長居":"NAGAI", "USJ":"UNIVERSAL STUDIOS JAPAN", "天満":"TENMA", "中津":"NAKATSU",
+  "東京":"TOKYO", "天下茶屋":"TENGACHAYA", "谷町四丁目":"TANIMACHI 4-CHOME" };
+const AREA_SPOTS = { "なんば": "道頓堀・黒門市場・通天閣", "梅田": "梅田スカイビル・グランフロント大阪・天神橋筋商店街", "心斎橋": "心斎橋筋商店街・アメリカ村・道頓堀",
+  "新大阪": "新幹線の新大阪駅すぐ。梅田へも京都へも乗り換えなし（JR京都線・阪急京都線）", "鶴橋": "鶴橋商店街・大阪コリアタウン", "京橋": "大阪城公園・大阪城ホール", "USJ": "ユニバーサル・スタジオ・ジャパン",
+  "長居": "ヤンマースタジアム長居・長居公園", "玉造": "大阪城公園", "野田": "福島・中之島", "本町": "靱公園・心斎橋", "桃谷": "大阪コリアタウン",
+  "東京": "品川駅・品川神社", "天下茶屋": "なんばへ南海線で1本・関西空港へも乗り換えなし", "谷町四丁目": "大阪城公園・大阪歴史博物館" };
+const STYLE = [
+  { key: "カラオケ", en: "KARAOKE", ja: "カラオケ付き", match: /カラオケ/ },
+  { key: "サウナ",   en: "SAUNA",   ja: "サウナ付き",   match: /サウナ/ },
+  { key: "BBQ",      en: "BBQ",     ja: "BBQができる",  match: /BBQ|ＢＢＱ/ },
+  { key: "キッズ",   en: "KIDS",    ja: "キッズスペース付き", match: /キッズ/ },
+  { key: "ダーツ",   en: "DARTS",   ja: "ダーツができる", match: /ダーツ/ },
+  { key: "ビリヤード", en: "BILLIARDS", ja: "ビリヤードができる", match: /ビリヤード/ },
+  { key: "パーティー", en: "PARTY", ja: "パーティー向け", match: /パーティー/, type: true }
+];
+
+// 観光スポット：近くの駅・エリア名に当てはまる施設を出す
+const SPOTS = [
+  { key: "道頓堀", st: ["なんば", "日本橋", "長堀橋", "心斎橋"] },
+  { key: "黒門市場", st: ["黒門市場", "日本橋", "長堀橋"] },
+  { key: "通天閣・新世界", st: ["恵美須町", "新今宮", "動物園前", "大国町"] },
+  { key: "USJ", st: ["USJ", "西九条"] },
+  { key: "大阪城", st: ["京橋", "玉造", "谷町四丁目", "森ノ宮"] },
+  { key: "梅田", st: ["中津", "南森町", "天満", "扇町", "野田", "野田阪神"] },
+  { key: "天神橋筋商店街", st: ["南森町", "天満", "天神橋筋六丁目"] },
+  { key: "コリアタウン", st: ["鶴橋", "桃谷", "コリアタウン"] },
+  { key: "京セラドーム", st: ["桜川", "大国町"] },
+  { key: "ヤンマースタジアム長居", st: ["長居"] },
+  { key: "新大阪駅", st: ["西中島南方", "新大阪"] }
+];
+const spotRows = (sp) => ROWS.filter(r => r.areaTags.some(t => sp.st.includes(t)));
+function parseCSV(text){
+  const rows = []; let row = [], cur = "", q = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if(c === '"') q = true;
+    else if(c === ","){ row.push(cur); cur = ""; }
+    else if(c === "\n" || c === "\r"){ if(c === "\r" && text[i+1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  if(cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+const tags = (s) => String(s || "").split(/[,、，\n]/).map(t => t.trim()).filter(Boolean);
+const codeOf = (name) => { const m = String(name || "").trim().match(/([A-Z]{2,}\d+[A-Z]?)\s*$/); return m ? m[1] : String(name || "").trim(); };
+function imgW(u, w){
+  u = String(u || "");
+  if(/bstatic\.com\/.*\/max1024x768\//.test(u) && w <= 720) return u.replace("/max1024x768/", "/max500/");
+  if(!/muscache\.com/.test(u)) return u;
+  // Airbnbの写真は決まった幅（240/320/480/720/960/1200/1440）しか返さないので、その中から選ぶ
+  w = [240, 320, 480, 720, 960, 1200, 1440].find(x => x >= w) || 1440;
+  return /[?&]im_w=\d+/.test(u) ? u.replace(/([?&]im_w=)\d+/, "$1" + w) : u + (u.includes("?") ? "&" : "?") + "im_w=" + w;
+}
+// 写真は画面に近づいてから読み込む（eager=true のものだけすぐ読む）
+const bg = (u, w, eager) => { if(!u) return `data-noimg="1"`; const v = esc(imgW(u, w)).replace(/'/g, "%27");
+  return eager ? `style="background-image:url('${v}')"` : `data-bg="${v}"`; };
+const showBg = (el) => { if(el && el.dataset.bg){ el.style.backgroundImage = `url('${el.dataset.bg}')`; el.removeAttribute("data-bg"); } };
+let IO = null;
+function lazyImages(){
+  const list = $$("[data-bg]").filter(el => !el.closest(".m-slide"));
+  if(!("IntersectionObserver" in window)){ list.forEach(showBg); return; }
+  if(!IO) IO = new IntersectionObserver((es) => es.forEach(x => { if(x.isIntersecting){ showBg(x.target); IO.unobserve(x.target); } }), { rootMargin: "300px 300px" });
+  list.forEach(el => IO.observe(el));
+}
+
+let ROWS = [], AREAS = [], ready = false;
+function build(text){
+  const t = parseCSV(text);
+  const hi = t.findIndex(r => r.some(c => c.trim() === "施設名"));
+  if(hi < 0) return false;
+  const H = t[hi].map(h => h.trim()), col = (r, n) => { const i = H.indexOf(n); return i < 0 ? "" : String(r[i] || "").trim(); };
+  ROWS = t.slice(hi + 1).filter(r => col(r, "施設名")).map((r, i) => {
+    const o = { name: col(r, "施設名"), areaTags: tags(col(r, "エリア")).map(a => a.replace(/\./g, ",")).flatMap(tags), typeTags: tags(col(r, "タイプ")),
+      conceptTags: tags(col(r, "コンセプト")).map(c => c.replace("ＢＢＱ", "BBQ")), image: col(r, "画像URL"),
+      venues: tags(col(r, "最寄り会場")), score: parseFloat(col(r, "人気スコア")) || 0, order: parseFloat(col(r, "表示順")) || 9999, idx: i };
+    OTA.forEach(x => o[x.key] = col(r, x.col));
+    o.code = codeOf(o.name);
+    o.station = o.areaTags.find(a => !/エリア$|大阪市/.test(a)) || o.areaTags[0] || "";
+    return o;
+  }).sort((a, b) => a.order - b.order || a.idx - b.idx);
+  // エリア：「〜エリア」は大きなエリア、それ以外は最初の地名でまとめる
+  const big = [...new Set(ROWS.flatMap(r => r.areaTags.filter(a => /エリア$/.test(a))))].map(t => ({ tag: t, rows: ROWS.filter(r => r.areaTags.includes(t)), big: true }));
+  const rest = ROWS.filter(r => !r.areaTags.some(a => /エリア$/.test(a)));
+  const small = [...new Set(rest.map(r => r.areaTags[0]).filter(Boolean))].map(t => ({ tag: t, rows: ROWS.filter(r => r.areaTags.includes(t)), big: false }));
+  AREAS = [...big.sort((a, b) => b.rows.length - a.rows.length), ...small.sort((a, b) => b.rows.length - a.rows.length)].map(a => {
+    const ja = a.tag.replace(/\(.*?\)/g, "").replace(/エリア$/, "");
+    const subs = [...new Set(a.rows.map(r => r.station))].filter(s => s && s !== a.tag).slice(0, 3);
+    return Object.assign(a, { ja, en: AREA_EN[ja] || ja, subs, spots: AREA_SPOTS[ja] || "", img: (a.rows.find(r => r.image) || {}).image });
+  });
+  // 写真の重複を減らす
+  const used = new Set();
+  AREAS.forEach(a => { const r = a.rows.find(x => x.image && !used.has(x.image)); if(r){ a.img = r.image; used.add(r.image); } });
+  return true;
+}
+const styleRows = (s) => ROWS.filter(r => s.type ? r.typeTags.some(t => s.match.test(t)) : r.conceptTags.some(t => s.match.test(t)));
+// 表示するタグ：設備（カラオケ・サウナなど）と「パーティー」「グループステイ」。「コンセプト」は出さない
+const amen = (r) => [...new Set(r.conceptTags.concat(r.typeTags))].filter(t => !/^コンセプト$/.test(t));
+const picks = () => [...ROWS].filter(r => r.image).sort((a, b) => (b.score - a.score) || (a.order - b.order));
+
+/* ---------- 部品 ---------- */
+function card(r, w){
+  return `<button type="button" class="gx-card" data-code="${esc(r.code)}"><span class="ph" ${bg(r.image, w || 480)}></span>
+    <span class="tx"><small>${esc(r.station)}</small><b class="nm">${esc(r.name)}</b>${amen(r).length ? `<em>${esc(amen(r).join("・"))}</em>` : ""}</span></button>`;
+}
+function otaButtons(r, where){
+  const list = OTA.filter(o => r[o.key]);
+  if(!list.length) return `<p class="gx-prep">現在ご予約リンクを準備中です</p>`;
+  return list.map(o => `<a class="gx-ota ${o.cls}" href="${esc(r[o.key])}" target="_blank" rel="noopener" data-ota="${o.key}" data-code="${esc(r.code)}" data-where="${where}"><span>${esc(o.label)}</span><i>→</i></a>`).join("");
+}
+
+/* ---------- 画面 ---------- */
+const VIEW = { name: "home", arg: "" };
+function parseHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const [n, a] = h.split("=");
+  VIEW.name = ["find", "areas", "styles", "area", "style", "spot", "f", "all"].includes(n) ? n : "home"; VIEW.arg = a || "";
+}
+const main = () => $("#gxMain");
+function render(){
+  parseHash();
+  const tk = T.tabOf ? T.tabOf(VIEW) : (VIEW.name === "area" || VIEW.name === "style" ? "find" : VIEW.name);
+  $$(".gx-tab a[data-k]").forEach(a => a.classList.toggle("on", a.dataset.k === tk));
+  document.documentElement.dataset.view = VIEW.name;
+  if(!ready){ main().innerHTML = `<div class="gx-loading">読み込み中…</div>`; return; }
+  const v = VIEW.name;
+  main().innerHTML = v === "home" ? T.home() : v === "find" ? T.find() : (v === "areas" && T.areas) ? T.areas() : (v === "styles" && T.styles) ? T.styles() : v === "all" ? listView("all") : listView(v, VIEW.arg);
+  if(v === "home" && T.after) T.after();
+  lazyImages();
+  track("menu_view", { view: v, arg: VIEW.arg });
+}
+/* ---------- 絞り込み（CFG.filter: "chips"=従来 / "a"=人気エリアを写真タイルで / "c"=絞り込むボタン） ---------- */
+const FILTER = CFG.filter || "chips";
+const popular = () => AREAS.filter(a => a.big && a.ja !== "東京").slice(0, 4);
+const styleOK = () => (T.styleList || STYLE).filter(s => styleRows(s).length);
+const spotOK = () => SPOTS.filter(sp => spotRows(sp).length);
+// 組み合わせ（C案）：#f=a:エリア|s:設備,設備|p:スポット
+const encF = (f) => [f.a ? "a:" + f.a : "", f.s.length ? "s:" + f.s.join(",") : "", f.p ? "p:" + f.p : ""].filter(Boolean).join("|");
+const decF = (str) => { const f = { a: "", s: [], p: "" }; String(str || "").split("|").forEach(x => { const [k, v] = [x.slice(0, 1), x.slice(2)]; if(k === "a") f.a = v; if(k === "s") f.s = v.split(",").filter(Boolean); if(k === "p") f.p = v; }); return f; };
+const rowsF = (f) => ROWS.filter(r => (!f.a || ((AREAS.find(x => x.tag === f.a) || { rows: [] }).rows.includes(r)))
+  && f.s.every(k => styleRows(STYLE.find(x => x.key === k) || { match: /$^/ }).includes(r))
+  && (!f.p || spotRows(SPOTS.find(x => x.key === f.p) || { st: [] }).includes(r)));
+const curF = (kind, arg) => kind === "f" ? decF(arg) : { a: kind === "area" ? arg : "", s: kind === "style" ? [arg] : [], p: kind === "spot" ? arg : "" };
+const tile = (a, on, attr) => `<a class="fx-tile${on ? " on" : ""}" ${attr}><span class="ph" ${bg(a.img, 480)}></span><span class="sh"></span><b class="an">${esc(a.en)}</b><span class="ja">${esc(a.ja)}</span><i>${a.rows.length}</i></a>`;
+
+function filterA(kind, arg){
+  const P = popular(), O = AREAS.filter(a => !P.includes(a)), MORE = 6;
+  return `<div class="fx fx-a">
+    <div class="fx-h"><span>人気エリア</span>${kind !== "all" ? `<a href="#all">すべて表示</a>` : ""}</div>
+    <div class="fx-tiles">${P.map(a => tile(a, kind === "area" && a.tag === arg, `href="#area=${encodeURIComponent(a.tag)}"`)).join("")}</div>
+    <div class="fx-h"><span>そのほかのエリア</span></div>
+    <div class="fx-wrap fx-cl">${O.map((a, i) => `<a class="gx-chip${i >= MORE ? " fx-more" : ""}${kind === "area" && a.tag === arg ? " on" : ""}" href="#area=${encodeURIComponent(a.tag)}">${esc(a.ja)}<i>${a.rows.length}</i></a>`).join("")}${O.length > MORE ? `<button type="button" class="fx-mb">＋ ほか${O.length - MORE}エリア</button>` : ""}</div>
+    <div class="fx-h"><span>過ごし方</span></div>
+    <div class="gx-chips">${styleOK().map(s => `<a class="gx-chip${kind === "style" && s.key === arg ? " on" : ""}" href="#style=${encodeURIComponent(s.key)}">${esc(s.key)}<i>${styleRows(s).length}</i></a>`).join("")}</div>
+    <div class="fx-h"><span>観光スポットの近く</span></div>
+    <div class="gx-chips">${spotOK().map(sp => `<a class="gx-chip${kind === "spot" && sp.key === arg ? " on" : ""}" href="#spot=${encodeURIComponent(sp.key)}">${esc(sp.key)}<i>${spotRows(sp).length}</i></a>`).join("")}</div>
+  </div>`;
+}
+function filterC(kind, arg){
+  const f = curF(kind, arg), act = [];
+  if(f.a){ const a = AREAS.find(x => x.tag === f.a) || {}; act.push([a.ja || f.a, encF({ ...f, a: "" })]); }
+  f.s.forEach(k => act.push([k, encF({ ...f, s: f.s.filter(x => x !== k) })]));
+  if(f.p) act.push([f.p + "の近く", encF({ ...f, p: "" })]);
+  return `<div class="fx fx-c"><div class="fx-bar"><button type="button" class="fx-open" data-f="${esc(encF(f))}">絞り込む<i>▾</i></button>
+    ${act.map(([t, rest]) => `<a class="gx-chip on fx-x" href="${rest ? "#f=" + encodeURIComponent(rest) : "#all"}">${esc(t)} ×</a>`).join("")}</div></div>`;
+}
+function openFilter(fs){
+  const f = decF(fs);
+  const draw = () => {
+    const n = rowsF(f).length, P = popular();
+    $("#gxSheet").innerHTML = `<div class="gx-sh-in fx-sheet" role="dialog" aria-modal="true" aria-label="絞り込む"><button type="button" class="gx-close" aria-label="閉じる">×</button><div class="bd">
+      <h2 class="fn">絞り込む</h2>
+      <div class="fx-h"><span>人気エリア</span></div>
+      <div class="fx-tiles">${P.map(a => tile(a, f.a === a.tag, `href="#" data-fa="${esc(a.tag)}"`)).join("")}</div>
+      <div class="fx-h"><span>そのほかのエリア</span></div>
+      <div class="fx-wrap">${AREAS.filter(a => !P.includes(a)).map(a => `<a href="#" class="gx-chip${f.a === a.tag ? " on" : ""}" data-fa="${esc(a.tag)}">${esc(a.ja)}<i>${a.rows.length}</i></a>`).join("")}</div>
+      <div class="fx-h"><span>過ごし方</span><small>いくつでも選べます</small></div>
+      <div class="fx-st">${styleOK().map(s => `<a href="#" class="${f.s.includes(s.key) ? "on" : ""}" data-fs="${esc(s.key)}"><b class="an">${esc(s.en)}</b>${esc(s.key)}</a>`).join("")}</div>
+      <div class="fx-h"><span>観光スポットの近く</span></div>
+      <div class="fx-wrap">${spotOK().map(sp => `<a href="#" class="gx-chip${f.p === sp.key ? " on" : ""}" data-fp="${esc(sp.key)}">${esc(sp.key)}</a>`).join("")}</div>
+      <div class="fx-go"><button type="button" class="fx-clear">クリア</button><button type="button" class="fx-apply"${n ? "" : " disabled"}>${n ? n + "施設を表示" : "該当する施設がありません"}</button></div>
+    </div></div>`;
+    $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
+    $$("#gxSheet [data-bg]").forEach(showBg);
+  };
+  $("#gxSheet").onclick = (e) => {
+    const t = e.target.closest("[data-fa],[data-fs],[data-fp],.fx-clear,.fx-apply"); if(!t) return; e.preventDefault(); e.stopPropagation();
+    if(t.dataset.fa != null) f.a = f.a === t.dataset.fa ? "" : t.dataset.fa;
+    else if(t.dataset.fs != null) f.s = f.s.includes(t.dataset.fs) ? f.s.filter(x => x !== t.dataset.fs) : f.s.concat(t.dataset.fs);
+    else if(t.dataset.fp != null) f.p = f.p === t.dataset.fp ? "" : t.dataset.fp;
+    else if(t.classList.contains("fx-clear")){ f.a = ""; f.s = []; f.p = ""; }
+    else if(t.classList.contains("fx-apply")){ $("#gxSheet").onclick = null; closeStay(); const s = encF(f); location.hash = s ? "#f=" + encodeURIComponent(s) : "#all"; track("filter_apply", { filter: s }); return; }
+    const y = $(".fx-sheet") ? $(".fx-sheet").scrollTop : 0; draw(); if($(".fx-sheet")) $(".fx-sheet").scrollTop = y;
+  };
+  draw();
+}
+document.addEventListener("click", (e) => {
+  const o = e.target.closest(".fx-open"); if(o){ e.preventDefault(); openFilter(o.dataset.f); return; }
+  const m = e.target.closest(".fx-mb"); if(m){ m.parentNode.classList.remove("fx-cl"); m.remove(); }
+});
+
+function listView(kind, arg){
+  let rows = ROWS, title = "ALL STAYS", sub = "すべての施設", back = "";
+  if(kind === "area"){ const a = AREAS.find(x => x.tag === arg) || {}; rows = a.rows || []; title = a.en || arg; sub = (a.ja || arg) + "の施設"; back = T.areaBack || "#find"; }
+  if(kind === "style"){ const s = STYLE.find(x => x.key === arg) || STYLE[0]; rows = styleRows(s); title = s.en; sub = s.ja + "の施設"; back = T.styleBack || "#find"; }
+  if(kind === "spot"){ const sp = SPOTS.find(x => x.key === arg) || SPOTS[0]; rows = spotRows(sp); title = sp.key; sub = sp.key + "の近くの施設"; back = "#all"; }
+  if(kind === "f"){ rows = rowsF(decF(arg)); back = "#all"; }
+  const chipsA = AREAS.map(a => `<a class="gx-chip${kind === "area" && a.tag === arg ? " on" : ""}" href="#area=${encodeURIComponent(a.tag)}">${esc(a.ja)}<i>${a.rows.length}</i></a>`).join("");
+  const chipsS = styleOK().map(s => `<a class="gx-chip${kind === "style" && s.key === arg ? " on" : ""}" href="#style=${encodeURIComponent(s.key)}">${esc(s.key)}<i>${styleRows(s).length}</i></a>`).join("");
+  const chipsP = spotOK().map(sp => `<a class="gx-chip${kind === "spot" && sp.key === arg ? " on" : ""}" href="#spot=${encodeURIComponent(sp.key)}">${esc(sp.key)}<i>${spotRows(sp).length}</i></a>`).join("");
+  const filters = FILTER === "a" ? filterA(kind, arg) : FILTER === "c" ? filterC(kind, arg) : `
+    <div class="gx-chips"><a class="gx-chip${kind === "all" ? " on" : ""}" href="#all">すべて<i>${ROWS.length}</i></a>${chipsA}</div>
+    <div class="gx-chips">${chipsS}</div>
+    <div class="gx-chips gx-spots"><span class="gx-cl">観光スポットの近く</span>${chipsP}</div>`;
+  const search = (kind === "all" || (FILTER === "c")) ? `<label class="gx-search"><input type="search" id="gxQ" placeholder="施設名・駅名・観光スポットで検索"></label>` : "";
+  return `<section class="gx-list">
+    <div class="gx-lh">${back ? `<a class="gx-back" href="${back}">${T.backLabel || "← 探し方を選ぶ"}</a>` : ""}${T.listHead ? T.listHead(kind, arg, title, sub, rows) : `<h1>${esc(title)}</h1><p>${esc(sub)}　${rows.length}件</p>`}</div>
+    ${search}${filters}
+    <div class="gx-grid" id="gxGrid">${rows.map(r => card(r)).join("")}</div>
+    ${T.oshi ? T.oshi("list") : ""}
+  </section>`;
+}
+document.addEventListener("input", (e) => {
+  if(e.target.id !== "gxQ") return;
+  const q = e.target.value.trim();
+  const sp = q && SPOTS.find(x => x.key.includes(q) || x.key.split("・").some(k => q.includes(k)));
+  const rows = q ? ROWS.filter(r => (r.name + r.areaTags.join() + r.conceptTags.join() + r.typeTags.join()).includes(q) || (sp && spotRows(sp).includes(r))) : ROWS;
+  $("#gxGrid").innerHTML = rows.map(r => card(r)).join("") || `<p class="gx-empty">見つかりませんでした</p>`;
+  lazyImages();
+});
+
+/* ---------- 施設シート ---------- */
+function openStay(code, from){
+  const r = ROWS.find(x => x.code === code); if(!r) return;
+  const near = ROWS.filter(x => x !== r && x.station && (x.station === r.station || x.areaTags.some(t => /エリア$/.test(t) && r.areaTags.includes(t)))).slice(0, 6);
+  $("#gxSheet").innerHTML = `<div class="gx-sh-in" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
+    <button type="button" class="gx-close" aria-label="閉じる">×</button>
+    <div class="ph" ${bg(r.image, 960, true)}></div>
+    <div class="bd"><small>${esc(r.areaTags.filter(a => !/大阪市/.test(a)).slice(0, 3).join(" / "))}</small><h2 class="fn">${esc(r.name)}</h2>
+      ${amen(r).length ? `<div class="tg">${amen(r).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      <h3>空室・料金を見る</h3><p class="note">各予約サイトで最新の空室・料金を確認できます</p>${otaButtons(r, "sheet")}
+      ${r.venues.length ? `<h3>近くのライブ・イベント会場</h3><p class="note">${esc(r.venues.join("・"))}</p>` : ""}
+      ${near.length ? `<h3>近くのほかの施設</h3><div class="gx-row">${near.map(x => card(x, 360)).join("")}</div>` : ""}
+    </div></div>`;
+  $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
+  $$("#gxSheet [data-bg]").forEach(showBg);
+  track("view_property", { property_name: r.name, from: from || "" });
+}
+function openInfo(html){
+  $("#gxSheet").innerHTML = `<div class="gx-sh-in gx-info" role="dialog" aria-modal="true"><button type="button" class="gx-close" aria-label="閉じる">×</button><div class="bd">${html}</div></div>`;
+  $("#gxSheet").classList.add("on"); document.body.classList.add("gx-lock");
+}
+function closeStay(){ $("#gxSheet").classList.remove("on"); document.body.classList.remove("gx-lock"); }
+document.addEventListener("click", (e) => {
+  const c = e.target.closest(".gx-card[data-code], [data-open]");
+  if(c){ e.preventDefault(); openStay(c.dataset.code || c.dataset.open, c.closest("section") ? c.closest("section").className : ""); return; }
+  if(e.target.closest(".gx-close") || e.target.id === "gxSheet") closeStay();
+  const o = e.target.closest(".gx-ota"); if(o) track("booking_click", { ota: o.dataset.ota, facility: o.dataset.code, where: o.dataset.where });
+  const k = e.target.closest("[data-oshi]"); if(k) track("oshi_link_click", { from: k.dataset.oshi });
+});
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeStay(); });
+
+/* ---------- 広告から来た人（?f=施設コード / utm_content） ---------- */
+const FEAT = (function(){
+  const q = new URLSearchParams(location.search);
+  const d = (q.get("f") || "").trim().toUpperCase();
+  return d ? [d] : (q.get("utm_content") || "").toUpperCase().split(/[_\-\s,]+/).filter(Boolean);
+})();
+const featured = () => FEAT.length ? ROWS.find(r => FEAT.includes(r.code.toUpperCase())) : null;
+
+/* ---------- テーマごとのホーム ---------- */
+const OSHI_URL = CFG.oshiUrl;
+const T = window.GX_THEME({ $, $$, esc, bg, imgW, card, otaButtons, amen, openInfo, closeStay, ROWS: () => ROWS, AREAS: () => AREAS, STYLE, styleRows, picks, featured, OSHI_URL, track, openStay });
+
+/* ---------- 起動 ---------- */
+function start(text, src){
+  if(!build(text)) return false;
+  ready = true; render();
+  const f = featured(); if(f && src !== "refresh") track("featured_view", { facility: f.code });
+  return true;
+}
+let cached = null; try{ cached = localStorage.getItem(CACHE_KEY); }catch(e){}
+if(cached) start(cached, "cache");
+fetch(CSV_URL).then(r => r.text()).then(t => {
+  if(!/施設名/.test(t)) return;
+  try{ localStorage.setItem(CACHE_KEY, t); }catch(e){}
+  if(t !== cached){ const keep = window.scrollY; start(t, cached ? "refresh" : "net"); if(cached) window.scrollTo(0, keep); }
+}).catch(() => { if(!ready) main().innerHTML = `<div class="gx-loading">読み込めませんでした。時間をおいて再度お試しください。</div>`; });
+window.addEventListener("hashchange", () => { closeStay(); render(); window.scrollTo(0, 0); });
+render();
+})();
+</script>
+</body></html>
