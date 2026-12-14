@@ -113,9 +113,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .fx-tile.on{box-shadow:0 0 0 2px var(--acc) inset;outline:2px solid var(--acc);outline-offset:-2px}
 .fx-wrap{display:flex;flex-wrap:wrap;gap:6px}.fx-cl .fx-more{display:none}
 .fx-mb{font-size:12px;color:var(--acc);padding:6px 4px;background:none;border:0}
-.fx-bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -18px 0;padding:0 18px}.fx-bar::-webkit-scrollbar{display:none}
-.fx-open{flex:none;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;background:none}
-.fx-open i{font-style:normal;margin-left:4px}
+.fx-c{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -18px;padding:0 18px}
+.fx-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:10px 18px}.fx-bar::-webkit-scrollbar{display:none}
+.fx-open{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 16px;background:var(--acc);color:var(--acc-fg);font-size:15px;font-weight:800;box-shadow:0 6px 18px rgba(224,180,110,.28)}
+.fx-open svg{width:20px;height:20px;flex:none}
+.fx-open span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left}
+.fx-open small{font-size:10.5px;font-weight:600;opacity:.75;margin-top:2px}
+.fx-open em{font-style:normal;font-size:11px;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--acc-fg);color:var(--acc);text-align:center;padding:0 5px}
+.fx-none .fx-open{flex:1;justify-content:center;padding:14px 16px}
 .fx-sheet .bd{padding-bottom:86px}
 .fx-st{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .fx-st a{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 2px 7px;font-size:11px;color:var(--sub)}
@@ -266,7 +271,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <main id="gxMain"></main>
 <nav class="gx-tab" aria-label="メニュー"><a href="#" data-k="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>ホーム</a><a href="#areas" data-k="areas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.6-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>エリア</a><a href="#styles" data-k="styles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>過ごし方</a><a href="#all" data-k="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>すべての施設</a></nav>
 <div id="gxSheet" class="gx-sheet"></div>
-<script>window.GX_CONFIG = { theme: "mix-dark", sheetId: "1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg", gid: "0", oshiUrl: "oshi/", filter: "chips" };</script>
+<script>window.GX_CONFIG = { theme: "mix-dark", sheetId: "1bJ2ttgCYQcaXr7mJ-bSxCRefyJh_yK4IRwXzTRn5ljg", gid: "0", oshiUrl: "oshi/", filter: "c" };</script>
 <script>window.GX_THEME = function(h){
   const { esc, bg, card, amen, openInfo, ROWS, AREAS, STYLE, styleRows, picks, featured, OSHI_URL } = h;
   const ST = STYLE.filter(s => !s.type); // 設備（カラオケ・サウナ・BBQ・キッズ・ダーツ・ビリヤード）。施設がないものは自動で出ない
@@ -535,7 +540,8 @@ function filterC(kind, arg){
   if(f.a){ const a = AREAS.find(x => x.tag === f.a) || {}; act.push([a.ja || f.a, encF({ ...f, a: "" })]); }
   f.s.forEach(k => act.push([k, encF({ ...f, s: f.s.filter(x => x !== k) })]));
   if(f.p) act.push([f.p + "の近く", encF({ ...f, p: "" })]);
-  return `<div class="fx fx-c"><div class="fx-bar"><button type="button" class="fx-open" data-f="${esc(encF(f))}">絞り込む<i>▾</i></button>
+  const ICO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>`;
+  return `<div class="fx fx-c"><div class="fx-bar${act.length ? "" : " fx-none"}"><button type="button" class="fx-open" data-f="${esc(encF(f))}">${ICO}<span>絞り込む${act.length ? "" : "<small>エリア・過ごし方・観光スポット</small>"}</span>${act.length ? `<em>${act.length}</em>` : ""}</button>
     ${act.map(([t, rest]) => `<a class="gx-chip on fx-x" href="${rest ? "#f=" + encodeURIComponent(rest) : "#all"}">${esc(t)} ×</a>`).join("")}</div></div>`;
 }
 function openFilter(fs){
